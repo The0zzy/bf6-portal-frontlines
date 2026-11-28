@@ -658,12 +658,14 @@ export namespace Frontlines {
     }
 
     function handlePlayerEarnedKill(eventPlayer: mod.Player, eventOtherPlayer: mod.Player, eventDeathType: mod.DeathType, eventWeaponUnlock: mod.WeaponUnlock): void {
-        const killer = getPlayerData(eventPlayer);
-        killer.stats.kills++;
-        killer.stats.kd = killer.stats.deaths > 0
-            ? killer.stats.kills / killer.stats.deaths
-            : killer.stats.kills;
-        updateScoreboard(eventPlayer, killer);
+        if (!mod.Equals(mod.GetTeam(eventPlayer), mod.GetTeam(eventOtherPlayer))) {
+            const killer = getPlayerData(eventPlayer);
+            killer.stats.kills++;
+            killer.stats.kd = killer.stats.deaths > 0
+                ? killer.stats.kills / killer.stats.deaths
+                : killer.stats.kills;
+            updateScoreboard(eventPlayer, killer);
+        }
 
         const victim = getPlayerData(eventOtherPlayer);
         victim.stats.deaths++;
@@ -674,9 +676,11 @@ export namespace Frontlines {
     }
 
     function handlePlayerEarnedKillAssist(eventPlayer: mod.Player, eventOtherPlayer: mod.Player): void {
-        const assister = getPlayerData(eventPlayer);
-        assister.stats.assists++;
-        updateScoreboard(eventPlayer, assister);
+        if (!mod.Equals(mod.GetTeam(eventPlayer), mod.GetTeam(eventOtherPlayer))) {
+            const assister = getPlayerData(eventPlayer);
+            assister.stats.assists++;
+            updateScoreboard(eventPlayer, assister);
+        }
     }
 
     function handlePlayerJoinGame(eventPlayer: mod.Player): void {
