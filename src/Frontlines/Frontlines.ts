@@ -339,7 +339,6 @@ export namespace Frontlines {
         )
         mod.SetScoreboardColumnNames(
             mod.Message(mod.stringkeys.frontlines.captures),
-            mod.Message(mod.stringkeys.frontlines.kd),
             mod.Message(mod.stringkeys.frontlines.kills),
             mod.Message(mod.stringkeys.frontlines.deaths),
             mod.Message(mod.stringkeys.frontlines.assists)
@@ -589,8 +588,7 @@ export namespace Frontlines {
     }
 
     function updateScoreboard(player: mod.Player, data: PlayerData): void {
-        const kd = data.deaths > 0 ? data.kills / data.deaths : data.kills
-        mod.SetScoreboardPlayerValues(player, data.captures, kd, data.kills, data.deaths, data.assists);
+        mod.SetScoreboardPlayerValues(player, data.captures, data.kills, data.deaths, data.assists);
     }
 
     //#region Event Handlers
