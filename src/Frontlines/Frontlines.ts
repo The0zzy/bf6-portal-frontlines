@@ -666,13 +666,6 @@ export namespace Frontlines {
                 : killer.stats.kills;
             updateScoreboard(eventPlayer, killer);
         }
-
-        const victim = getPlayerData(eventOtherPlayer);
-        victim.stats.deaths++;
-        victim.stats.kd = victim.stats.deaths > 0
-            ? victim.stats.kills / victim.stats.deaths
-            : victim.stats.kills;
-        updateScoreboard(eventOtherPlayer, victim);
     }
 
     function handlePlayerEarnedKillAssist(eventPlayer: mod.Player, eventOtherPlayer: mod.Player): void {
@@ -713,6 +706,12 @@ export namespace Frontlines {
 
     function handlePlayerUndeploy(eventPlayer: mod.Player): void {
         mod.SetRedeployTime(eventPlayer, frontlinesSettings.redeployTime);
+        const victim = getPlayerData(eventPlayer);
+        victim.stats.deaths++;
+        victim.stats.kd = victim.stats.deaths > 0
+            ? victim.stats.kills / victim.stats.deaths
+            : victim.stats.kills;
+        updateScoreboard(eventPlayer, victim);
     }
 
     function handlePlayerLeaveGame(playerId: number): void {
