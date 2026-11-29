@@ -18,7 +18,6 @@ export namespace Frontlines {
 
     interface IPlayerStats {
         captures: number,
-        kd: number,
         kills: number,
         deaths: number,
         assists: number
@@ -122,7 +121,7 @@ export namespace Frontlines {
         let data = playerDataMap.get(playerId);
         if (!data) {
             data = {
-                stats: { captures: 0, kd: 0, kills: 0, deaths: 0, assists: 0 }
+                stats: { captures: 0, kills: 0, deaths: 0, assists: 0 }
             };
             playerDataMap.set(playerId, data);
         }
@@ -596,7 +595,8 @@ export namespace Frontlines {
     }
 
     function updateScoreboard(player: mod.Player, data: PlayerData): void {
-        mod.SetScoreboardPlayerValues(player, data.stats.captures, data.stats.kd, data.stats.kills, data.stats.deaths, data.stats.assists);
+        const kd = data.stats.deaths > 0 ? data.stats.kills / data.stats.deaths : data.stats.kills
+        mod.SetScoreboardPlayerValues(player, data.stats.captures, kd, data.stats.kills, data.stats.deaths, data.stats.assists);
     }
 
     //#region Event Handlers
@@ -661,9 +661,6 @@ export namespace Frontlines {
         if (!mod.Equals(mod.GetTeam(eventPlayer), mod.GetTeam(eventOtherPlayer))) {
             const killer = getPlayerData(eventPlayer);
             killer.stats.kills++;
-            killer.stats.kd = killer.stats.deaths > 0
-                ? killer.stats.kills / killer.stats.deaths
-                : killer.stats.kills;
             updateScoreboard(eventPlayer, killer);
         }
     }
@@ -708,9 +705,6 @@ export namespace Frontlines {
         mod.SetRedeployTime(eventPlayer, frontlinesSettings.redeployTime);
         const victim = getPlayerData(eventPlayer);
         victim.stats.deaths++;
-        victim.stats.kd = victim.stats.deaths > 0
-            ? victim.stats.kills / victim.stats.deaths
-            : victim.stats.kills;
         updateScoreboard(eventPlayer, victim);
     }
 
