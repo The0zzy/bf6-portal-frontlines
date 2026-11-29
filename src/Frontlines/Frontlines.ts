@@ -13,10 +13,6 @@ export namespace Frontlines {
 
     //#region Data Structures
     interface PlayerData {
-        stats: IPlayerStats;
-    }
-
-    interface IPlayerStats {
         captures: number,
         kills: number,
         deaths: number,
@@ -120,9 +116,7 @@ export namespace Frontlines {
         const playerId = typeof player === 'number' ? player : mod.GetObjId(player);
         let data = playerDataMap.get(playerId);
         if (!data) {
-            data = {
-                stats: { captures: 0, kills: 0, deaths: 0, assists: 0 }
-            };
+            data = { captures: 0, kills: 0, deaths: 0, assists: 0 };
             playerDataMap.set(playerId, data);
         }
         return data;
@@ -595,8 +589,8 @@ export namespace Frontlines {
     }
 
     function updateScoreboard(player: mod.Player, data: PlayerData): void {
-        const kd = data.stats.deaths > 0 ? data.stats.kills / data.stats.deaths : data.stats.kills
-        mod.SetScoreboardPlayerValues(player, data.stats.captures, kd, data.stats.kills, data.stats.deaths, data.stats.assists);
+        const kd = data.deaths > 0 ? data.kills / data.deaths : data.kills
+        mod.SetScoreboardPlayerValues(player, data.captures, kd, data.kills, data.deaths, data.assists);
     }
 
     //#region Event Handlers
@@ -631,7 +625,7 @@ export namespace Frontlines {
                 if (!mod.Equals(mod.GetTeam(player), capturingTeam)) continue;
 
                 const playerData = getPlayerData(player);
-                playerData.stats.captures++;
+                playerData.captures++;
                 updateScoreboard(player, playerData);
             }
 
@@ -660,7 +654,7 @@ export namespace Frontlines {
     function handlePlayerEarnedKill(eventPlayer: mod.Player, eventOtherPlayer: mod.Player, eventDeathType: mod.DeathType, eventWeaponUnlock: mod.WeaponUnlock): void {
         if (!mod.Equals(mod.GetTeam(eventPlayer), mod.GetTeam(eventOtherPlayer))) {
             const killer = getPlayerData(eventPlayer);
-            killer.stats.kills++;
+            killer.kills++;
             updateScoreboard(eventPlayer, killer);
         }
     }
@@ -668,7 +662,7 @@ export namespace Frontlines {
     function handlePlayerEarnedKillAssist(eventPlayer: mod.Player, eventOtherPlayer: mod.Player): void {
         if (!mod.Equals(mod.GetTeam(eventPlayer), mod.GetTeam(eventOtherPlayer))) {
             const assister = getPlayerData(eventPlayer);
-            assister.stats.assists++;
+            assister.assists++;
             updateScoreboard(eventPlayer, assister);
         }
     }
@@ -704,7 +698,7 @@ export namespace Frontlines {
     function handlePlayerUndeploy(eventPlayer: mod.Player): void {
         mod.SetRedeployTime(eventPlayer, frontlinesSettings.redeployTime);
         const victim = getPlayerData(eventPlayer);
-        victim.stats.deaths++;
+        victim.deaths++;
         updateScoreboard(eventPlayer, victim);
     }
 
