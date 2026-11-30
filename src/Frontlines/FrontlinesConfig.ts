@@ -6,6 +6,7 @@ export interface FrontlineSettings {
     neutralCaptureNeutralizationTime: number,
     nextSectorCaptureLockTime: number,
     mCOMFuseTime: number,
+    mCOMAttackTime: number,
     maxUnitsRemaining: number,
     redeployTime: number,
     daytime: number,
@@ -20,6 +21,7 @@ export const debugSettings: FrontlineSettings = {
     neutralCaptureNeutralizationTime: 1, //seconds
     nextSectorCaptureLockTime: 15, //seconds
     mCOMFuseTime: 10, //seconds
+    mCOMAttackTime: 10, //minutes
     maxUnitsRemaining: 20,
     redeployTime: 5, //seconds
     daytime: 5, //minutes
@@ -34,6 +36,7 @@ export const defaultSettings: FrontlineSettings = {
     neutralCaptureNeutralizationTime: 1, //seconds
     nextSectorCaptureLockTime: 15, //seconds
     mCOMFuseTime: 40, //seconds
+    mCOMAttackTime: 10, //minutes
     maxUnitsRemaining: 100,
     redeployTime: 15, //seconds
     daytime: 14, //minutes

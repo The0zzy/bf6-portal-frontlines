@@ -32,6 +32,7 @@ export namespace Frontlines {
     const playerDataMap: Map<number, PlayerData> = new Map();
 
     let lastElapsedSeconds: number = 0;
+    let mcomAttackEndTime: number | undefined;
 
     let currentSectorIndex: number = 0;
 
@@ -158,15 +159,15 @@ export namespace Frontlines {
     }
 
     // Called every tick from OngoingGlobal; does the per-second work once per elapsed second.
-    function updateMatchTimer(): void {
+    function updateMatchTimer(): boolean {
         const elapsedSeconds = Math.floor(mod.GetMatchTimeElapsed());
-        if (elapsedSeconds === lastElapsedSeconds) return;
+        if (elapsedSeconds === lastElapsedSeconds) return false;
         lastElapsedSeconds = elapsedSeconds;
 
         const timeLimitSeconds = frontlinesSettings.timeLimit * 60;
         if (elapsedSeconds >= timeLimitSeconds) {
             mod.EndGameMode(getTimeLimitWinner());
-            return;
+            return true;
         }
         ui?.setTimer(timeLimitSeconds - elapsedSeconds);
 
@@ -180,6 +181,7 @@ export namespace Frontlines {
                 applyDayNightState(mod.ValueInArray(allPlayers, i) as mod.Player);
             }
         }
+        return false;
     }
 
     //#endregion
@@ -204,10 +206,13 @@ export namespace Frontlines {
 
             unitsRemainingTeam1 = frontlinesSettings.maxUnitsRemaining;
             unitsRemainingTeam2 = frontlinesSettings.maxUnitsRemaining;
+            mcomAttackEndTime = mod.GetMatchTimeElapsed() + frontlinesSettings.mCOMAttackTime * 60;
 
             ui?.showUnitsRemaining(getEnemyTeam(current.ownerTeam), frontlinesSettings.maxUnitsRemaining, frontlinesSettings.maxUnitsRemaining);
+            ui?.setAttackTimeRemaining(frontlinesSettings.mCOMAttackTime * 60);
         }
         else {
+            mcomAttackEndTime = undefined;
             ui?.hideUnitsRemaining();
         }
         ui?.updateSectors(current);
@@ -258,6 +263,7 @@ export namespace Frontlines {
     }
 
     function nextSector(team: mod.Team): void {
+        mcomAttackEndTime = undefined;
         mod.LoadMusic(mod.MusicPackages.Core);
         mod.PlayMusic(mod.MusicEvents.Core_PhaseBegin);
         mod.Wait(5).then(() => {
@@ -600,6 +606,7 @@ export namespace Frontlines {
             ui?.updateSectorProgress(currentSector);
             if (mod.Equals(currentSector.isCapturedByTeam(), getEnemyTeam(currentSector.ownerTeam))) {
                 console.log('MCOM sector has been captured by the enemy!');
+                mcomAttackEndTime = undefined;
                 mod.EndGameMode(getEnemyTeam(currentSector.ownerTeam));
             }
         } else {
@@ -641,9 +648,17 @@ export namespace Frontlines {
     }
 
     function handleOngoingGlobal(): void {
-        updateMatchTimer();
+        if (updateMatchTimer()) return;
 
         const currentSector = getCurrentSector();
+        if (currentSector instanceof FrontlinesMcomSector && mcomAttackEndTime !== undefined) {
+            const remainingSeconds = Math.ceil(mcomAttackEndTime - mod.GetMatchTimeElapsed());
+            ui?.setAttackTimeRemaining(Math.max(0, remainingSeconds));
+            if (remainingSeconds <= 0) {
+                nextSector(currentSector.ownerTeam);
+                return;
+            }
+        }
         if (!(currentSector instanceof FrontlinesCaptureSector)) return;
 
         ui?.updateSectorProgress(currentSector);

@@ -57,6 +57,7 @@ interface TeamView {
     unitsRoot: UIContainer;
     unitsFill: UIContainer;
     unitsText: UIText;
+    attackTimer: UIText;
 }
 
 /**
@@ -135,6 +136,26 @@ export class FrontlinesUI {
         for (const view of this.views) {
             view.unitsText.label = mod.Message(mod.stringkeys.frontlines.UnitsRemainingText, remaining);
             view.unitsFill.width = width;
+        }
+    }
+
+    setAttackTimeRemaining(seconds: number): void {
+        const minutes = Math.floor(seconds / 60);
+        const remainingSeconds = seconds % 60;
+
+        let label: mod.Message;
+        if (minutes < 10 && remainingSeconds < 10) {
+            label = mod.Message(mod.stringkeys.frontlines.attackTime1MSG, minutes, remainingSeconds);
+        } else if (minutes < 10) {
+            label = mod.Message(mod.stringkeys.frontlines.attackTime2MSG, minutes, remainingSeconds);
+        } else if (remainingSeconds < 10) {
+            label = mod.Message(mod.stringkeys.frontlines.attackTime3MSG, minutes, remainingSeconds);
+        } else {
+            label = mod.Message(mod.stringkeys.frontlines.attackTime4MSG, minutes, remainingSeconds);
+        }
+
+        for (const view of this.views) {
+            view.attackTimer.label = label;
         }
     }
 
@@ -359,7 +380,7 @@ export class FrontlinesUI {
             x += width;
         }
 
-        const unitsHeight = UNITS_LABEL_HEIGHT + UNITS_BAR_HEIGHT;
+        const unitsHeight = UNITS_LABEL_HEIGHT + UNITS_BAR_HEIGHT + ELEMENT_SPACING + TIMER_HEIGHT;
         const status = new UIContainer({
             x: 0,
             y: ROOT_Y + SECTOR_SIZE + ELEMENT_SPACING,
@@ -445,7 +466,20 @@ export class FrontlinesUI {
             textAnchor: UI.Anchor.Center,
         });
 
-        return { team, overlay, root, bar, status, timer, sectors, unitsRoot, unitsFill, unitsText };
+        const attackTimer = new UIText({
+            parent: unitsRoot,
+            x: 0,
+            y: UNITS_LABEL_HEIGHT + UNITS_BAR_HEIGHT + ELEMENT_SPACING,
+            width: STATUS_WIDTH,
+            height: TIMER_HEIGHT,
+            anchor: UI.Anchor.TopCenter,
+            label: mod.Message(mod.stringkeys.frontlines.attackTime1MSG, 0, 0),
+            textSize: 14,
+            textColor: UI.COLORS.WHITE,
+            textAnchor: UI.Anchor.Center,
+        });
+
+        return { team, overlay, root, bar, status, timer, sectors, unitsRoot, unitsFill, unitsText, attackTimer };
     }
 
     // Vertical line from the top of the screen to the bottom of the sector widgets.
