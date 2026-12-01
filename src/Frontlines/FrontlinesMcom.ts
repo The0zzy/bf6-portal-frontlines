@@ -1,17 +1,16 @@
 import { getEnemyTeam } from "./FrontlinesConfig";
 
 export class FrontlinesMcom {
-    id: number;
+    readonly id: number;
+    readonly owner: mod.Team;
+    readonly mcom: mod.MCOM;
     destroyed: boolean = false;
-    owner: mod.Team;
-    mcom: mod.MCOM;
 
     constructor(mcom: mod.MCOM, owner: mod.Team, fuseTime: number) {
         this.id = mod.GetObjId(mcom);
         this.owner = owner;
         this.mcom = mcom;
         mod.SetMCOMOwner(this.mcom, this.owner);
-        mod.SetMCOMArmType(this.mcom, mod.MCOMArmType.Bomb);
         mod.SetMCOMFuseTime(this.mcom, fuseTime);
     }
 

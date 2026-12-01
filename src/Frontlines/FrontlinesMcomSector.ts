@@ -41,7 +41,6 @@ export class FrontlinesMcomSector extends FrontlinesSector {
         super.setOwner(team);
         for (const mcom of this.mcoms) {
             mod.SetMCOMOwner(mcom.mcom, team);
-            // mod.SetMCOMArmType(mcom.mcom, mod.MCOMArmType.Bomb);
             mod.EnableGameModeObjective(mcom.mcom, false);
         }
     }
@@ -50,13 +49,12 @@ export class FrontlinesMcomSector extends FrontlinesSector {
     activate(): void {
         mod.EnableHQ(this.hq, false);
         for (const mcom of this.mcoms) {
-            mod.SetMCOMArmType(mcom.mcom, mod.MCOMArmType.Default);
             mod.EnableGameModeObjective(mcom.mcom, true);
         }
     }
 
     destroyMcom(mcomId: number): void {
-        const mcom = this.mcoms.find(m => mod.GetObjId(m.mcom) === mcomId);
+        const mcom = this.mcoms.find((m) => m.id === mcomId);
         if (mcom) {
             mcom.destroyMCOM();
         } else {
