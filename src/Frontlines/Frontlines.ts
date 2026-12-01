@@ -240,7 +240,7 @@ export namespace Frontlines {
 
     // Arrow notification for the MCOM sector in play; each team gets its own sub-message.
     function sendLastStandNotification(sector: FrontlinesMcomSector, attacker: mod.Team): void {
-        const activeMcom = sector.mcoms.find(mcom => !mcom.destroyed);
+        const activeMcom = sector.mcoms.find(mcom => !mcom.isDestroyed());
         const sendTo = (receiver: mod.Team, subMessage: mod.Message): void => {
             const notification = mod.CreateGameEventNotificationData();
             mod.SetIconForGameEventNotificationData(notification, mod.WorldIconImages.BombArmed);
