@@ -13,7 +13,7 @@ export class FrontlinesMcomSector extends FrontlinesSector {
 
     isCapturedByTeam(): mod.Team {
         for (const mcom of this.mcoms) {
-            if (!mcom.isDestroyed()) {
+            if (!mcom.destroyed) {
                 return neutralTeam();
             }
         }
@@ -22,7 +22,7 @@ export class FrontlinesMcomSector extends FrontlinesSector {
 
     // The attacker progresses with each destroyed MCOM, the owner holds the remaining share.
     getCaptureProgress(team: mod.Team): number {
-        const destroyedShare = this.mcoms.filter(mcom => mcom.isDestroyed()).length / this.mcoms.length;
+        const destroyedShare = this.mcoms.filter(mcom => mcom.destroyed).length / this.mcoms.length;
         if (mod.Equals(team, this.ownerTeam)) {
             return 1 - destroyedShare;
         }
@@ -33,7 +33,7 @@ export class FrontlinesMcomSector extends FrontlinesSector {
     }
 
     getObjectiveCount(): number {
-        return this.mcoms.filter(mcom => !mcom.isDestroyed()).length;
+        return this.mcoms.filter(mcom => !mcom.destroyed).length;
     }
 
     // Owned MCOMs are fully disabled; activate() re-enables them when the sector becomes current.

@@ -4,7 +4,7 @@ export class FrontlinesMcom {
     readonly id: number;
     readonly owner: mod.Team;
     readonly mcom: mod.MCOM;
-    private destroyed: boolean = false;
+    private _destroyed: boolean = false;
 
     constructor(mcom: mod.MCOM, owner: mod.Team, fuseTime: number) {
         this.id = mod.GetObjId(mcom);
@@ -14,15 +14,15 @@ export class FrontlinesMcom {
         mod.SetMCOMFuseTime(this.mcom, fuseTime);
     }
 
-    isDestroyed(): boolean {
-        return this.destroyed;
+    get destroyed(): boolean {
+        return this._destroyed;
     }
 
     destroy(): void {
         if (this.destroyed) {
             return;
         }
-        this.destroyed = true;
+        this._destroyed = true;
 
         const mcomDestroyedNotification = mod.CreateGameEventNotificationData();
         mod.SetIconForGameEventNotificationData(mcomDestroyedNotification, mod.WorldIconImages.Explosion);
