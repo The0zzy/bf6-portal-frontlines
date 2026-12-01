@@ -652,7 +652,7 @@ export namespace Frontlines {
 
         const currentSector = getCurrentSector();
         if (currentSector instanceof FrontlinesMcomSector && mcomAttackEndTime !== undefined) {
-            const remainingSeconds = Math.ceil(mcomAttackEndTime - mod.GetMatchTimeElapsed());
+            const remainingSeconds = Math.ceil(mcomAttackEndTime - lastElapsedSeconds);
             ui?.setAttackTimeRemaining(Math.max(0, remainingSeconds));
             if (remainingSeconds <= 0) {
                 nextSector(currentSector.ownerTeam);
