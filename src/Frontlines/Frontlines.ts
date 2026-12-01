@@ -273,7 +273,7 @@ export namespace Frontlines {
         const conquerNextSectorMessage: mod.Message = mod.Message(mod.stringkeys.frontlines.conquerNextSectorMSG);
         const defendNextSectorMessage: mod.Message = mod.Message(mod.stringkeys.frontlines.defendNextSectorMSG);
         const sectorConquerMessage: mod.Message = getCurrentSector().getConquerMessage();
-        const sectorLooseMessage: mod.Message = getCurrentSector().getLooseMessage();
+        const sectorLoseMessage: mod.Message = getCurrentSector().getLoseMessage();
         const sectorConqueredNotification = mod.CreateGameEventNotificationData();
         mod.SetIconForGameEventNotificationData(sectorConqueredNotification, mod.WorldIconImages.Flag);
         mod.SetSizeForGameEventNotificationData(sectorConqueredNotification, mod.GameEventNotificationSizes.Large);
@@ -287,7 +287,7 @@ export namespace Frontlines {
         mod.SetSizeForGameEventNotificationData(sectorLostNotification, mod.GameEventNotificationSizes.Large);
         mod.SetColorForGameEventNotificationData(sectorLostNotification, mod.GameEventNotificationColors.Enemy)
         mod.SetStyleForGameEventNotificationData(sectorLostNotification, mod.GameEventNotificationStyles.Normal);
-        mod.SetMessageForGameEventNotificationData(sectorLostNotification, sectorLooseMessage, defendNextSectorMessage);
+        mod.SetMessageForGameEventNotificationData(sectorLostNotification, sectorLoseMessage, defendNextSectorMessage);
         mod.SendGameEventNotification(sectorLostNotification, getEnemyTeam(team));
 
         // PlayVO requires a flag; the sector lines do not depend on it
