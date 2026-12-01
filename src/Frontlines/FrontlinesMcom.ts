@@ -1,22 +1,28 @@
 import { getEnemyTeam } from "./FrontlinesConfig";
 
 export class FrontlinesMcom {
-    id: number;
-    destroyed: boolean = false;
-    owner: mod.Team;
-    mcom: mod.MCOM;
+    readonly id: number;
+    readonly owner: mod.Team;
+    readonly mcom: mod.MCOM;
+    private _destroyed: boolean = false;
 
     constructor(mcom: mod.MCOM, owner: mod.Team, fuseTime: number) {
         this.id = mod.GetObjId(mcom);
         this.owner = owner;
         this.mcom = mcom;
         mod.SetMCOMOwner(this.mcom, this.owner);
-        mod.SetMCOMArmType(this.mcom, mod.MCOMArmType.Bomb);
         mod.SetMCOMFuseTime(this.mcom, fuseTime);
     }
 
-    destroyMCOM(): void {
-        this.destroyed = true;
+    get destroyed(): boolean {
+        return this._destroyed;
+    }
+
+    destroy(): void {
+        if (this.destroyed) {
+            return;
+        }
+        this._destroyed = true;
 
         const mcomDestroyedNotification = mod.CreateGameEventNotificationData();
         mod.SetIconForGameEventNotificationData(mcomDestroyedNotification, mod.WorldIconImages.Explosion);
