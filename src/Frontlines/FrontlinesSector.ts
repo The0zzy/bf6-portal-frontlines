@@ -86,26 +86,26 @@ export abstract class FrontlinesSector {
         }
     }
 
-    getLooseMessage(): mod.Message {
+    getLoseMessage(): mod.Message {
         switch (this.letter) {
             case "B":
-                return mod.Message(mod.stringkeys.frontlines.looseSectorBMSG);
+                return mod.Message(mod.stringkeys.frontlines.loseSectorBMSG);
             case "C":
-                return mod.Message(mod.stringkeys.frontlines.looseSectorCMSG);
+                return mod.Message(mod.stringkeys.frontlines.loseSectorCMSG);
             case "D":
-                return mod.Message(mod.stringkeys.frontlines.looseSectorDMSG);
+                return mod.Message(mod.stringkeys.frontlines.loseSectorDMSG);
             case "E":
-                return mod.Message(mod.stringkeys.frontlines.looseSectorEMSG);
+                return mod.Message(mod.stringkeys.frontlines.loseSectorEMSG);
             case "F":
-                return mod.Message(mod.stringkeys.frontlines.looseSectorFMSG);
+                return mod.Message(mod.stringkeys.frontlines.loseSectorFMSG);
             case "G":
-                return mod.Message(mod.stringkeys.frontlines.looseSectorGMSG);
+                return mod.Message(mod.stringkeys.frontlines.loseSectorGMSG);
             case "H":
-                return mod.Message(mod.stringkeys.frontlines.looseSectorHMSG);
+                return mod.Message(mod.stringkeys.frontlines.loseSectorHMSG);
             case "I":
-                return mod.Message(mod.stringkeys.frontlines.looseSectorIMSG);
+                return mod.Message(mod.stringkeys.frontlines.loseSectorIMSG);
             default:
-                return mod.Message(mod.stringkeys.frontlines.looseSectorAMSG);
+                return mod.Message(mod.stringkeys.frontlines.loseSectorAMSG);
         }
     }
 
@@ -115,7 +115,7 @@ export abstract class FrontlinesSector {
     abstract activate(): void;
 
     /**
-     * Returns whether this sector has been fully captured by a team. 
+     * Returns whether this sector has been fully captured by a team.
      * Returns the team owning all capture points, or the neutral team if it hasn't been fully captured.
      */
     abstract isCapturedByTeam(): mod.Team;
