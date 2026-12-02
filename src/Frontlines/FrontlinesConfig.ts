@@ -1,47 +1,56 @@
 export interface FrontlineSettings {
+    /** Whether to enable team switching. */
     enableTeamSwitch: boolean;
+    /** The time limit in minutes. */
     timeLimit: number,
+    /** The time to capture an objective in seconds. */
     captureTime: number,
+    /** The time to neutralize an objective in seconds. */
     captureNeutralizationTime: number,
-    neutralCaptureNeutralizationTime: number,
+    /** The time the next sector is locked in seconds. */
     nextSectorCaptureLockTime: number,
+    /** The time it takes to fuse an M-COM in seconds. */
     mCOMFuseTime: number,
+    /** The time the M-COM attack phase lasts in minutes. */
     mCOMAttackTime: number,
+    /** The number of units available for attacking the M-COMs. */
     maxUnitsRemaining: number,
+    /** The time it takes until being able to redeploy in seconds. */
     redeployTime: number,
-    daytime: number,
-    nighttime: number,
+    /** The probability that it is night (between 0 and 1). Set to 0 to always have day. */
+    nightProbability: number,
+    /** The probability that it snows (between 0 and 1). Set to 0 for no snow. */
+    snowProbability: number,
+    /** The time in seconds until the out of bounds penalty is applied. */
     outOfBoundsGracePeriod: number
 }
 
 export const debugSettings: FrontlineSettings = {
-    timeLimit: 60, //minutes
-    captureTime: 10, //seconds
-    captureNeutralizationTime: 10, //seconds
-    neutralCaptureNeutralizationTime: 1, //seconds
-    nextSectorCaptureLockTime: 15, //seconds
-    mCOMFuseTime: 10, //seconds
-    mCOMAttackTime: 10, //minutes
+    timeLimit: 60,
+    captureTime: 10,
+    captureNeutralizationTime: 10,
+    nextSectorCaptureLockTime: 15,
+    mCOMFuseTime: 10,
+    mCOMAttackTime: 10,
     maxUnitsRemaining: 20,
-    redeployTime: 5, //seconds
-    daytime: 5, //minutes
-    nighttime: 5, //minutes
+    redeployTime: 5,
+    nightProbability: 0.5,
+    snowProbability: 0.5,
     outOfBoundsGracePeriod: 10,
     enableTeamSwitch: true
 };
 export const defaultSettings: FrontlineSettings = {
-    timeLimit: 60, //minutes
-    captureTime: 40, //seconds
-    captureNeutralizationTime: 30, //seconds
-    neutralCaptureNeutralizationTime: 1, //seconds
-    nextSectorCaptureLockTime: 15, //seconds
-    mCOMFuseTime: 40, //seconds
-    mCOMAttackTime: 10, //minutes
+    timeLimit: 60,
+    captureTime: 40,
+    captureNeutralizationTime: 30,
+    nextSectorCaptureLockTime: 15,
+    mCOMFuseTime: 40,
+    mCOMAttackTime: 10,
     maxUnitsRemaining: 100,
-    redeployTime: 15, //seconds
-    daytime: 14, //minutes
-    nighttime: 10, //minutes
-    outOfBoundsGracePeriod: 10, //seconds
+    redeployTime: 15,
+    nightProbability: 0,
+    snowProbability: 0,
+    outOfBoundsGracePeriod: 10,
     enableTeamSwitch: false
 };
 export const frontlinesSettings = debugSettings;

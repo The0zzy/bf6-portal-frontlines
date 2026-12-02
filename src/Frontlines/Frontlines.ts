@@ -19,6 +19,13 @@ export namespace Frontlines {
         assists: number
     }
 
+    class FrontlinesError extends Error {
+        constructor(message: string) {
+            super(message);
+            this.name = 'FrontlinesError';
+        }
+    }
+
     //#endregion
 
     //#region Global Variables
@@ -39,7 +46,7 @@ export namespace Frontlines {
     let unitsRemainingTeam1: number = 200;
     let unitsRemainingTeam2: number = 200;
 
-    let isDay: boolean = true;
+    const isNight: boolean = Math.random() < frontlinesSettings.nightProbability;
 
     let sectorsById: Map<number, mod.Sector> = new Map();
     let hqsById: Map<number, mod.HQ> = new Map();
@@ -100,19 +107,6 @@ export namespace Frontlines {
         return voiceFlags[index];
     }
 
-    // Applies the current day/night state to one player; skips players that are invalid or dead.
-    function applyDayNightState(player: mod.Player): void {
-        if (!mod.IsPlayerValid(player) || !mod.GetSoldierState(player, mod.SoldierStateBool.IsAlive)) return;
-
-        const hasNvg = mod.HasEquipment(player, mod.Gadgets.Mask_NVG);
-        mod.EnableScreenEffect(player, mod.ScreenEffects.Night, !isDay);
-        if (isDay && hasNvg) {
-            mod.RemoveEquipment(player, mod.Gadgets.Mask_NVG);
-        } else if (!isDay && !hasNvg) {
-            mod.AddEquipment(player, mod.Gadgets.Mask_NVG);
-        }
-    }
-
     function getPlayerData(player: mod.Player | number): PlayerData {
         const playerId = typeof player === 'number' ? player : mod.GetObjId(player);
         let data = playerDataMap.get(playerId);
@@ -152,12 +146,6 @@ export namespace Frontlines {
         return mod.GetTeam(0);
     }
 
-    // Day phase starts at elapsed 0 and repeats every daytime + nighttime minutes.
-    function isDayAt(elapsedSeconds: number): boolean {
-        const cycleMinutes = frontlinesSettings.daytime + frontlinesSettings.nighttime;
-        return Math.floor(elapsedSeconds / 60) % cycleMinutes < frontlinesSettings.daytime;
-    }
-
     // Called every tick from OngoingGlobal; does the per-second work once per elapsed second.
     function updateMatchTimer(): void {
         const elapsedSeconds = Math.floor(mod.GetMatchTimeElapsed());
@@ -179,17 +167,6 @@ export namespace Frontlines {
                 nextSector(getCurrentSector().ownerTeam);
             }
         }
-
-        // Day/Night cycle
-        const shouldBeDay = isDayAt(elapsedSeconds);
-        if (shouldBeDay !== isDay) {
-            isDay = shouldBeDay;
-            console.log(isDay ? "Transitioning to day." : "Transitioning to night.");
-            const allPlayers = mod.GetAllPlayers();
-            for (let i = 0; i < mod.CountOf(allPlayers); i++) {
-                applyDayNightState(mod.ValueInArray(allPlayers, i) as mod.Player);
-            }
-        }
     }
 
     //#endregion
@@ -209,7 +186,6 @@ export namespace Frontlines {
         const current = getCurrentSector();
 
         if (current instanceof FrontlinesMcomSector) {
-            mod.LoadMusic(mod.MusicPackages.Core);
             mod.PlayMusic(mod.MusicEvents.Core_LastPhaseBegin);
 
             unitsRemainingTeam1 = frontlinesSettings.maxUnitsRemaining;
@@ -247,7 +223,7 @@ export namespace Frontlines {
         return sectors[currentSectorIndex];
     }
 
-    function startCapture(): void {
+    function startGame(): void {
         currentSectorIndex = Math.floor(sectors.length / 2);
         updateSectorsState();
     }
@@ -272,11 +248,7 @@ export namespace Frontlines {
     }
 
     function nextSector(team: mod.Team): void {
-        mod.LoadMusic(mod.MusicPackages.Core);
         mod.PlayMusic(mod.MusicEvents.Core_PhaseBegin);
-        mod.Wait(5).then(() => {
-            mod.UnloadMusic(mod.MusicPackages.Core);
-        });
 
         const conquerNextSectorMessage: mod.Message = mod.Message(mod.stringkeys.frontlines.conquerNextSectorMSG);
         const defendNextSectorMessage: mod.Message = mod.Message(mod.stringkeys.frontlines.defendNextSectorMSG);
@@ -332,19 +304,39 @@ export namespace Frontlines {
     * Sets up the match. Call from the OnGameModeStarted handler in index.ts.
     */
     export function init(): void {
-        const setupError = loadMapObjects() ?? validateFixedObjects() ?? createSectors();
-        if (setupError) {
-            console.log('Frontlines setup failed: ' + setupError);
+        try {
+            loadMapObjects();
+            validateFixedObjects();
+            createSectors();
+        } catch (error) {
+            console.log(error);
             mod.SendPortalLogToAdmin();
             mod.EndGameMode(mod.GetTeam(0));
             return;
         }
 
+        if (Math.random() < frontlinesSettings.snowProbability) {
+            // add snow effects
+
+            mod.SpawnObject(
+                mod.RuntimeSpawn_Common.EnvironmentDecalVolume_Winter_Event,
+                mod.GetObjectPosition(sectors[0].sector),
+                mod.CreateVector(0, 0, 0),
+                mod.CreateVector(10000, 10000, 10000),
+            )
+
+            mod.AddUIContainer("snow_container", mod.CreateVector(0, 0, 0), mod.CreateVector(20000, 20000, 0), mod.UIAnchor.TopCenter);
+            const snow_container = mod.FindUIWidgetWithName("snow_container");
+            mod.SetUIWidgetBgColor(snow_container, mod.CreateVector(0, 0.4, 0.7));
+            mod.SetUIWidgetBgAlpha(snow_container, 0.2);
+            mod.SetUIWidgetBgFill(snow_container, mod.UIBgFill.Blur);
+        }
+
+        mod.LoadMusic(mod.MusicPackages.Core);
         voTeam1 = spawnVOObject();
         voTeam2 = spawnVOObject();
 
         lastElapsedSeconds = Math.floor(mod.GetMatchTimeElapsed());
-        isDay = isDayAt(lastElapsedSeconds);
         mod.SetGameModeTimeLimit(frontlinesSettings.timeLimit * 60 * 2);
         mod.SetScoreboardType(mod.ScoreboardType.CustomTwoTeams);
         mod.SetScoreboardHeader(
@@ -357,7 +349,7 @@ export namespace Frontlines {
             mod.Message(mod.stringkeys.frontlines.deaths),
             mod.Message(mod.stringkeys.frontlines.assists)
         );
-        mod.SetScoreboardColumnWidths(40, 40, 40, 40, 40);
+        mod.SetScoreboardColumnWidths(40, 40, 40, 40);
 
         ui = new FrontlinesUI(sectors);
         ui.setTimer(frontlinesSettings.timeLimit * 60 - lastElapsedSeconds);
@@ -374,7 +366,7 @@ export namespace Frontlines {
         });
 
         setupHqs();
-        startCapture();
+        startGame();
 
         registerEvents();
 
@@ -387,7 +379,11 @@ export namespace Frontlines {
         }
     }
 
-    function loadMapObjects(): string | undefined {
+    /**
+     * Loads the sectors, HQs, area triggers, MCOMs and capture points.
+     * @throws {FrontlinesError} if there are duplicate IDs
+     */
+    function loadMapObjects(): void {
         const seenIds = new Set<number>();
         const duplicateIds: number[] = [];
         sectorsById = indexById<mod.Sector>(mod.GetAllSectors(), seenIds, duplicateIds);
@@ -397,7 +393,7 @@ export namespace Frontlines {
         capturePointsById = indexById<mod.CapturePoint>(mod.GetAllCapturePoints(), seenIds, duplicateIds);
 
         if (duplicateIds.length > 0) {
-            return 'duplicate ID ' + duplicateIds.join(', ');
+            throw new FrontlinesError(`duplicate ID ${duplicateIds.join(', ')}`);
         }
 
         // spawners are not checked for duplicates, unplaced vehicles may share a default ID
@@ -406,35 +402,41 @@ export namespace Frontlines {
         for (let i = 0; i < mod.CountOf(spawners); i++) {
             vehicleSpawnerIds.add(mod.GetObjId(mod.ValueInArray(spawners, i)));
         }
-
-        return undefined;
     }
 
-    function validateFixedObjects(): string | undefined {
+    /**
+     * Validates the fixed objects (HQs, area triggers).
+     * @throws {FrontlinesError} if a fixed object is missing
+     */
+    function validateFixedObjects(): void {
         for (const hqId of [FIXED_HQ_TEAM1_ID, FIXED_HQ_TEAM2_ID]) {
             if (!hqsById.has(hqId)) {
-                return 'missing fixed HQ ' + hqId;
+                throw new FrontlinesError(`missing fixed HQ ${hqId}`);
             }
             if (!areaTriggersById.has(hqAreaTriggerId(hqId))) {
-                return 'missing HQ area trigger ' + hqAreaTriggerId(hqId);
+                throw new FrontlinesError(`missing HQ area trigger ${hqAreaTriggerId(hqId)}`);
             }
         }
-        return undefined;
     }
 
-    // Returns the objects of a block (n = 0-7) keyed by ID.
+    /**
+     * @returns the objects of a block (n = 0-7) keyed by ID
+     */
     function getBlockObjects<T>(objects: Map<number, T>, baseId: number): Map<number, T> {
         const result = new Map<number, T>();
         for (let n = 0; n < MAX_CHILDREN_PER_SECTOR; n++) {
-            const obj = objects.get(baseId + n);
+            const id = baseId + n;
+            const obj = objects.get(id);
             if (obj) {
-                result.set(baseId + n, obj);
+                result.set(id, obj);
             }
         }
         return result;
     }
 
-    // Returns the first ID after a missing index in a block (n = 0-7), or undefined when contiguous.
+    /**
+     * @returns the first ID after a missing index in a block (n = 0-7), or undefined when contiguous
+     */
     function findBlockGap(baseId: number, exists: (id: number) => boolean): number | undefined {
         let missingSeen = false;
         for (let n = 0; n < MAX_CHILDREN_PER_SECTOR; n++) {
@@ -454,41 +456,44 @@ export namespace Frontlines {
         hq: mod.HQ;
     }
 
-    // Every sector needs a sector object, an area trigger and a sector HQ.
-    function getSectorObjects(sectorId: number): SectorObjects | string {
+    /**
+     * @returns a sector object, an area trigger and a sector HQ
+     * @throws {FrontlinesError} if any of the objects are missing
+     */
+    function getSectorObjects(sectorId: number): SectorObjects {
         const sector = sectorsById.get(sectorId);
         if (!sector) {
-            return 'missing sector ' + sectorId;
+            throw new FrontlinesError(`missing sector ${sectorId}`);
         }
 
         const areaTrigger = areaTriggersById.get(sectorAreaTriggerId(sectorId));
         if (!areaTrigger) {
-            return 'missing area trigger ' + sectorAreaTriggerId(sectorId);
+            throw new FrontlinesError(`missing area trigger ${sectorAreaTriggerId(sectorId)}`);
         }
 
         const hq = hqsById.get(sectorHqId(sectorId));
         if (!hq) {
-            return 'missing sector HQ ' + sectorHqId(sectorId);
+            throw new FrontlinesError(`missing sector HQ ${sectorHqId(sectorId)}`);
         }
 
         return { sector, areaTrigger, hq };
     }
 
-    function createMcomSector(sectorId: number, owner: mod.Team): FrontlinesMcomSector | string {
+    /**
+     * @throws {FrontlinesError} if there are missing objects or the IDs have a gap
+     */
+    function createMcomSector(sectorId: number, owner: mod.Team): FrontlinesMcomSector {
         const objects = getSectorObjects(sectorId);
-        if (typeof objects === 'string') {
-            return objects;
-        }
 
         const baseId = childBaseId(sectorId);
         const gapId = findBlockGap(baseId, id => mcomsById.has(id));
         if (gapId !== undefined) {
-            return 'MCOM ' + gapId + ' has a gap before it';
+            throw new FrontlinesError(`MCOM ${gapId} has a gap before it`);
         }
 
         const mcomObjects = getBlockObjects(mcomsById, baseId);
         if (mcomObjects.size === 0) {
-            return 'missing MCOM ' + baseId;
+            throw new FrontlinesError(`missing MCOM ${baseId}`);
         }
 
         const mcoms: FrontlinesMcom[] = [];
@@ -499,28 +504,31 @@ export namespace Frontlines {
         return new FrontlinesMcomSector(objects.sector, sectorId, objects.areaTrigger, objects.hq, owner, mcoms);
     }
 
-    function createCaptureSector(sectorId: number): FrontlinesCaptureSector | string {
+    /**
+     * @throws {FrontlinesError} if there are missing objects or the IDs have a gap
+     */
+    function createCaptureSector(sectorId: number): FrontlinesCaptureSector {
         const objects = getSectorObjects(sectorId);
-        if (typeof objects === 'string') {
-            return objects;
-        }
 
         const baseId = childBaseId(sectorId);
         const gapId = findBlockGap(baseId, id => capturePointsById.has(id));
         if (gapId !== undefined) {
-            return 'capture point ' + gapId + ' has a gap before it';
+            throw new FrontlinesError(`capture point ${gapId} has a gap before it`);
         }
 
         const capturePoints = getBlockObjects(capturePointsById, baseId);
         if (capturePoints.size === 0) {
-            return 'missing capture point ' + baseId;
+            throw new FrontlinesError(`missing capture point ${baseId}`);
         }
 
         return new FrontlinesCaptureSector(objects.sector, sectorId, objects.areaTrigger, objects.hq, capturePoints);
     }
 
-    // Builds the MCOM sectors and capture sectors. Returns an error message for the first invalid ID.
-    function createSectors(): string | undefined {
+    /**
+     * Builds the MCOM sectors and capture sectors.
+     * @throws {FrontlinesError} if there are any errors
+     */
+    function createSectors(): void {
         // disable all sectors in case they are not meant for the frontlines game mode
         for (const sector of sectorsById.values()) {
             mod.EnableGameModeObjective(sector, false);
@@ -531,15 +539,18 @@ export namespace Frontlines {
             sectorCount++;
         }
         if (sectorCount < MIN_SECTORS) {
-            return 'missing sector ' + (FIRST_SECTOR_ID + sectorCount) + ' (need ' + MIN_SECTORS + '-' + MAX_SECTORS + ' sectors)';
+            throw new FrontlinesError(`missing sector ${FIRST_SECTOR_ID + sectorCount} (need ${MIN_SECTORS}-${MAX_SECTORS} sectors)`);
         }
         for (let sectorId = FIRST_SECTOR_ID + sectorCount; sectorId <= LAST_SECTOR_ID; sectorId++) {
             if (sectorsById.has(sectorId)) {
-                return 'sector ' + sectorId + ' has a gap before it';
+                throw new FrontlinesError(`sector ${sectorId} has a gap before it`);
             }
         }
         if (sectorCount > MAX_SECTORS) {
-            return 'sector count ' + sectorCount + ' exceeds ' + MAX_SECTORS;
+            throw new FrontlinesError(`sector count ${sectorCount} exceeds ${MAX_SECTORS}`);
+        }
+        if (sectorCount % 2 === 0) {
+            throw new FrontlinesError(`sector count (${sectorCount}) must be odd`)
         }
 
         const lastSectorId = FIRST_SECTOR_ID + sectorCount - 1;
@@ -547,26 +558,16 @@ export namespace Frontlines {
         for (let sectorId = FIRST_SECTOR_ID; sectorId <= lastSectorId; sectorId++) {
             const spawnerGapId = findBlockGap(vehicleSpawnerBaseId(sectorId), id => vehicleSpawnerIds.has(id));
             if (spawnerGapId !== undefined) {
-                return 'vehicle spawner ' + spawnerGapId + ' has a gap before it';
+                throw new FrontlinesError(`vehicle spawner ${spawnerGapId} has a gap before it`);
             }
         }
 
         const team1McomSector = createMcomSector(FIRST_SECTOR_ID, mod.GetTeam(1));
-        if (typeof team1McomSector === 'string') {
-            return team1McomSector;
-        }
         const team2McomSector = createMcomSector(lastSectorId, mod.GetTeam(2));
-        if (typeof team2McomSector === 'string') {
-            return team2McomSector;
-        }
 
         const captures: FrontlinesCaptureSector[] = [];
         for (let sectorId = FIRST_SECTOR_ID + 1; sectorId < lastSectorId; sectorId++) {
-            const captureSector = createCaptureSector(sectorId);
-            if (typeof captureSector === 'string') {
-                return captureSector;
-            }
-            captures.push(captureSector);
+            captures.push(createCaptureSector(sectorId));
         }
 
         // left half belongs to team 1, right half to team 2, the middle sector (odd count) stays neutral
@@ -604,6 +605,8 @@ export namespace Frontlines {
     function updateScoreboard(player: mod.Player, data: PlayerData): void {
         mod.SetScoreboardPlayerValues(player, data.captures, data.kills, data.deaths, data.assists);
     }
+
+    //#endregion
 
     //#region Event Handlers
     function handleMCOMDestroyed(eventMCOM: mod.MCOM): void {
@@ -683,13 +686,18 @@ export namespace Frontlines {
     function handlePlayerJoinGame(eventPlayer: mod.Player): void {
         getPlayerData(eventPlayer);
         mod.SetRedeployTime(eventPlayer, frontlinesSettings.redeployTime);
+
+        if (isNight && mod.IsPlayerValid(eventPlayer)) {
+            mod.EnableScreenEffect(eventPlayer, mod.ScreenEffects.Night, true);
+        }
     }
 
     function handlePlayerDeployed(eventPlayer: mod.Player): void {
-        applyDayNightState(eventPlayer);
+        if (isNight && mod.IsPlayerValid(eventPlayer)) {
+            mod.AddEquipment(eventPlayer, mod.Gadgets.Mask_NVG);
+        }
 
         if (mod.Equals(mod.GetTeam(eventPlayer), mod.GetTeam(1))) {
-
             if (currentSectorIndex == sectors.length - 1) {
                 unitsRemainingTeam1--;
                 ui?.setUnitsRemaining(unitsRemainingTeam1, frontlinesSettings.maxUnitsRemaining);
@@ -751,4 +759,5 @@ export namespace Frontlines {
         Events.OnPlayerLeaveGame.subscribe(handlePlayerLeaveGame);
     }
 
+    //#endregion
 }
