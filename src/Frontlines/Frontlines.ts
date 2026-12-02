@@ -170,7 +170,15 @@ export namespace Frontlines {
             return;
         }
         ui?.setTimer(timeLimitSeconds - elapsedSeconds);
-        updateMcomAttackTimer(elapsedSeconds);
+
+        // Only set while an MCOM sector is active; when the deadline passes the attackers retreat by one sector.
+        if (mcomAttackEndTime !== undefined) {
+            const remainingSeconds = mcomAttackEndTime - elapsedSeconds;
+            ui?.setAttackTimeRemaining(Math.max(0, remainingSeconds));
+            if (remainingSeconds <= 0) {
+                nextSector(getCurrentSector().ownerTeam);
+            }
+        }
 
         // Day/Night cycle
         const shouldBeDay = isDayAt(elapsedSeconds);
@@ -181,17 +189,6 @@ export namespace Frontlines {
             for (let i = 0; i < mod.CountOf(allPlayers); i++) {
                 applyDayNightState(mod.ValueInArray(allPlayers, i) as mod.Player);
             }
-        }
-    }
-
-    // Only set while an MCOM sector is active; when the deadline passes the attackers retreat by one sector.
-    function updateMcomAttackTimer(elapsedSeconds: number): void {
-        if (mcomAttackEndTime === undefined) return;
-
-        const remainingSeconds = mcomAttackEndTime - elapsedSeconds;
-        ui?.setAttackTimeRemaining(Math.max(0, remainingSeconds));
-        if (remainingSeconds <= 0) {
-            nextSector(getCurrentSector().ownerTeam);
         }
     }
 
