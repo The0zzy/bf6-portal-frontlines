@@ -47,7 +47,7 @@ export class FrontlinesCaptureSector extends FrontlinesSector {
     private applyCaptureSpeed(locked: boolean): void {
         for (const point of this.capturePoints.values()) {
             mod.SetCapturePointCapturingTime(point, locked ? 9999 : frontlinesSettings.captureTime);
-            mod.SetCapturePointNeutralizationTime(point, locked ? 9999 : frontlinesSettings.neutralCaptureNeutralizationTime);
+            mod.SetCapturePointNeutralizationTime(point, locked ? 9999 : 0);
             mod.SetMaxCaptureMultiplier(point, locked ? 0.1 : 1);
         }
     }

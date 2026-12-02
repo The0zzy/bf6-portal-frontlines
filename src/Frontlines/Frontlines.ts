@@ -45,7 +45,7 @@ export namespace Frontlines {
     let unitsRemainingTeam1: number = 200;
     let unitsRemainingTeam2: number = 200;
 
-    let isDay: boolean = true;
+    const isNight: boolean = Math.random() < frontlinesSettings.nightProbability;
 
     let sectorsById: Map<number, mod.Sector> = new Map();
     let hqsById: Map<number, mod.HQ> = new Map();
@@ -106,19 +106,6 @@ export namespace Frontlines {
         return voiceFlags[index];
     }
 
-    // Applies the current day/night state to one player; skips players that are invalid or dead.
-    function applyDayNightState(player: mod.Player): void {
-        if (!mod.IsPlayerValid(player) || !mod.GetSoldierState(player, mod.SoldierStateBool.IsAlive)) return;
-
-        const hasNvg = mod.HasEquipment(player, mod.Gadgets.Mask_NVG);
-        mod.EnableScreenEffect(player, mod.ScreenEffects.Night, !isDay);
-        if (isDay && hasNvg) {
-            mod.RemoveEquipment(player, mod.Gadgets.Mask_NVG);
-        } else if (!isDay && !hasNvg) {
-            mod.AddEquipment(player, mod.Gadgets.Mask_NVG);
-        }
-    }
-
     function getPlayerData(player: mod.Player | number): PlayerData {
         const playerId = typeof player === 'number' ? player : mod.GetObjId(player);
         let data = playerDataMap.get(playerId);
@@ -158,12 +145,6 @@ export namespace Frontlines {
         return mod.GetTeam(0);
     }
 
-    // Day phase starts at elapsed 0 and repeats every daytime + nighttime minutes.
-    function isDayAt(elapsedSeconds: number): boolean {
-        const cycleMinutes = frontlinesSettings.daytime + frontlinesSettings.nighttime;
-        return Math.floor(elapsedSeconds / 60) % cycleMinutes < frontlinesSettings.daytime;
-    }
-
     // Called every tick from OngoingGlobal; does the per-second work once per elapsed second.
     function updateMatchTimer(): void {
         const elapsedSeconds = Math.floor(mod.GetMatchTimeElapsed());
@@ -176,17 +157,6 @@ export namespace Frontlines {
             return;
         }
         ui?.setTimer(timeLimitSeconds - elapsedSeconds);
-
-        // Day/Night cycle
-        const shouldBeDay = isDayAt(elapsedSeconds);
-        if (shouldBeDay !== isDay) {
-            isDay = shouldBeDay;
-            console.log(isDay ? "Transitioning to day." : "Transitioning to night.");
-            const allPlayers = mod.GetAllPlayers();
-            for (let i = 0; i < mod.CountOf(allPlayers); i++) {
-                applyDayNightState(mod.ValueInArray(allPlayers, i) as mod.Player);
-            }
-        }
     }
 
     //#endregion
@@ -331,12 +301,28 @@ export namespace Frontlines {
             return;
         }
 
+        if (Math.random() < frontlinesSettings.snowProbability) {
+            // add snow effects
+
+            mod.SpawnObject(
+                mod.RuntimeSpawn_Common.EnvironmentDecalVolume_Winter_Event,
+                mod.GetObjectPosition(sectors[0].sector),
+                mod.CreateVector(0, 0, 0),
+                mod.CreateVector(10000, 10000, 10000),
+            )
+
+            mod.AddUIContainer("snow_container", mod.CreateVector(0, 0, 0), mod.CreateVector(20000, 20000, 0), mod.UIAnchor.TopCenter);
+            const snow_container = mod.FindUIWidgetWithName("snow_container");
+            mod.SetUIWidgetBgColor(snow_container, mod.CreateVector(0, 0.4, 0.7));
+            mod.SetUIWidgetBgAlpha(snow_container, 0.2);
+            mod.SetUIWidgetBgFill(snow_container, mod.UIBgFill.Blur);
+        }
+
         mod.LoadMusic(mod.MusicPackages.Core);
         voTeam1 = spawnVOObject();
         voTeam2 = spawnVOObject();
 
         lastElapsedSeconds = Math.floor(mod.GetMatchTimeElapsed());
-        isDay = isDayAt(lastElapsedSeconds);
         mod.SetGameModeTimeLimit(frontlinesSettings.timeLimit * 60 * 2);
         mod.SetScoreboardType(mod.ScoreboardType.CustomTwoTeams);
         mod.SetScoreboardHeader(
@@ -685,13 +671,18 @@ export namespace Frontlines {
     function handlePlayerJoinGame(eventPlayer: mod.Player): void {
         getPlayerData(eventPlayer);
         mod.SetRedeployTime(eventPlayer, frontlinesSettings.redeployTime);
+
+        if (isNight && mod.IsPlayerValid(eventPlayer)) {
+            mod.EnableScreenEffect(eventPlayer, mod.ScreenEffects.Night, true);
+        }
     }
 
     function handlePlayerDeployed(eventPlayer: mod.Player): void {
-        applyDayNightState(eventPlayer);
+        if (isNight && mod.IsPlayerValid(eventPlayer)) {
+            mod.AddEquipment(eventPlayer, mod.Gadgets.Mask_NVG);
+        }
 
         if (mod.Equals(mod.GetTeam(eventPlayer), mod.GetTeam(1))) {
-
             if (currentSectorIndex == sectors.length - 1) {
                 unitsRemainingTeam1--;
                 ui?.setUnitsRemaining(unitsRemainingTeam1, frontlinesSettings.maxUnitsRemaining);
