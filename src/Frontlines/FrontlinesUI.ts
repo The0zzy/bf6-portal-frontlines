@@ -32,6 +32,21 @@ const UNITS_BAR_HEIGHT = 20;
 const UNITS_LABEL_HEIGHT = 18;
 const STATUS_WIDTH = 200;
 
+// Picks the MM:SS message variant so that single digits get a leading zero.
+function formatTime(seconds: number): mod.Message {
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = seconds % 60;
+
+    if (minutes < 10 && remainingSeconds < 10) {
+        return mod.Message(mod.stringkeys.frontlines.time1MSG, minutes, remainingSeconds);
+    } else if (minutes < 10) {
+        return mod.Message(mod.stringkeys.frontlines.time2MSG, minutes, remainingSeconds);
+    } else if (remainingSeconds < 10) {
+        return mod.Message(mod.stringkeys.frontlines.time3MSG, minutes, remainingSeconds);
+    }
+    return mod.Message(mod.stringkeys.frontlines.time4MSG, minutes, remainingSeconds);
+}
+
 interface SectorWidgets {
     root: UIContainer; // parent of the fills, letter and outline
     friendlyFill: UIContainer; // grows from the bottom
@@ -95,20 +110,7 @@ export class FrontlinesUI {
     }
 
     setTimer(seconds: number): void {
-        const minutes = Math.floor(seconds / 60);
-        const remainingSeconds = seconds % 60;
-
-        let label: mod.Message;
-        if (minutes < 10 && remainingSeconds < 10) {
-            label = mod.Message(mod.stringkeys.frontlines.time1MSG, minutes, remainingSeconds);
-        } else if (minutes < 10) {
-            label = mod.Message(mod.stringkeys.frontlines.time2MSG, minutes, remainingSeconds);
-        } else if (remainingSeconds < 10) {
-            label = mod.Message(mod.stringkeys.frontlines.time3MSG, minutes, remainingSeconds);
-        } else {
-            label = mod.Message(mod.stringkeys.frontlines.time4MSG, minutes, remainingSeconds);
-        }
-
+        const label = formatTime(seconds);
         for (const view of this.views) {
             view.timer.label = label;
         }
@@ -140,20 +142,7 @@ export class FrontlinesUI {
     }
 
     setAttackTimeRemaining(seconds: number): void {
-        const minutes = Math.floor(seconds / 60);
-        const remainingSeconds = seconds % 60;
-
-        let label: mod.Message;
-        if (minutes < 10 && remainingSeconds < 10) {
-            label = mod.Message(mod.stringkeys.frontlines.attackTime1MSG, minutes, remainingSeconds);
-        } else if (minutes < 10) {
-            label = mod.Message(mod.stringkeys.frontlines.attackTime2MSG, minutes, remainingSeconds);
-        } else if (remainingSeconds < 10) {
-            label = mod.Message(mod.stringkeys.frontlines.attackTime3MSG, minutes, remainingSeconds);
-        } else {
-            label = mod.Message(mod.stringkeys.frontlines.attackTime4MSG, minutes, remainingSeconds);
-        }
-
+        const label = formatTime(seconds);
         for (const view of this.views) {
             view.attackTimer.label = label;
         }
@@ -380,7 +369,8 @@ export class FrontlinesUI {
             x += width;
         }
 
-        const unitsHeight = UNITS_LABEL_HEIGHT + UNITS_BAR_HEIGHT + ELEMENT_SPACING + TIMER_HEIGHT;
+        const attackSectionY = UNITS_LABEL_HEIGHT + UNITS_BAR_HEIGHT + ELEMENT_SPACING;
+        const unitsHeight = attackSectionY + UNITS_LABEL_HEIGHT + TIMER_HEIGHT;
         const status = new UIContainer({
             x: 0,
             y: ROOT_Y + SECTOR_SIZE + ELEMENT_SPACING,
@@ -466,14 +456,27 @@ export class FrontlinesUI {
             textAnchor: UI.Anchor.Center,
         });
 
+        new UIText({
+            parent: unitsRoot,
+            x: 0,
+            y: attackSectionY,
+            width: STATUS_WIDTH,
+            height: UNITS_LABEL_HEIGHT,
+            anchor: UI.Anchor.TopCenter,
+            label: mod.Message(mod.stringkeys.frontlines.AttackTimeLabel),
+            textSize: 14,
+            textColor: UI.COLORS.WHITE,
+            textAnchor: UI.Anchor.Center,
+        });
+
         const attackTimer = new UIText({
             parent: unitsRoot,
             x: 0,
-            y: UNITS_LABEL_HEIGHT + UNITS_BAR_HEIGHT + ELEMENT_SPACING,
+            y: attackSectionY + UNITS_LABEL_HEIGHT,
             width: STATUS_WIDTH,
             height: TIMER_HEIGHT,
             anchor: UI.Anchor.TopCenter,
-            label: mod.Message(mod.stringkeys.frontlines.attackTime1MSG, 0, 0),
+            label: mod.Message(mod.stringkeys.frontlines.time1MSG, 0, 0),
             textSize: 14,
             textColor: UI.COLORS.WHITE,
             textAnchor: UI.Anchor.Center,
