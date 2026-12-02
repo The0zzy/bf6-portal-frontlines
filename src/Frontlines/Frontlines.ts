@@ -199,7 +199,6 @@ export namespace Frontlines {
         const current = getCurrentSector();
 
         if (current instanceof FrontlinesMcomSector) {
-            mod.LoadMusic(mod.MusicPackages.Core);
             mod.PlayMusic(mod.MusicEvents.Core_LastPhaseBegin);
 
             unitsRemainingTeam1 = frontlinesSettings.maxUnitsRemaining;
@@ -258,11 +257,7 @@ export namespace Frontlines {
     }
 
     function nextSector(team: mod.Team): void {
-        mod.LoadMusic(mod.MusicPackages.Core);
         mod.PlayMusic(mod.MusicEvents.Core_PhaseBegin);
-        mod.Wait(5).then(() => {
-            mod.UnloadMusic(mod.MusicPackages.Core);
-        });
 
         const conquerNextSectorMessage: mod.Message = mod.Message(mod.stringkeys.frontlines.conquerNextSectorMSG);
         const defendNextSectorMessage: mod.Message = mod.Message(mod.stringkeys.frontlines.defendNextSectorMSG);
@@ -326,6 +321,7 @@ export namespace Frontlines {
             return;
         }
 
+        mod.LoadMusic(mod.MusicPackages.Core);
         voTeam1 = spawnVOObject();
         voTeam2 = spawnVOObject();
 
