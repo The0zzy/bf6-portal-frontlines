@@ -93,13 +93,23 @@ export namespace Frontlines {
     }
 
     function getCapturePointVoiceFlag(capturePoint: mod.CapturePoint): mod.VoiceOverFlags {
-        const voiceFlags = [mod.VoiceOverFlags.Alpha, mod.VoiceOverFlags.Bravo, mod.VoiceOverFlags.Charlie];
+        const voiceFlags = [
+            mod.VoiceOverFlags.Alpha,
+            mod.VoiceOverFlags.Bravo,
+            mod.VoiceOverFlags.Charlie,
+            mod.VoiceOverFlags.Delta,
+            mod.VoiceOverFlags.Echo,
+            mod.VoiceOverFlags.Foxtrot,
+            mod.VoiceOverFlags.Golf,
+            mod.VoiceOverFlags.Hotel,
+            mod.VoiceOverFlags.India,
+        ];
         const currentSector = getCurrentSector();
         if (!(currentSector instanceof FrontlinesCaptureSector)) {
             return mod.VoiceOverFlags.Alpha;
         }
         // voice flags follow the capture point order of the current sector (ID order)
-        const index = Array.from(currentSector.capturePoints.values()).findIndex(point => mod.Equals(point, capturePoint));
+        const index = currentSector.capturePoints.findIndex(point => mod.Equals(point, capturePoint));
         if (index < 0 || index >= voiceFlags.length) {
             return mod.VoiceOverFlags.Alpha;
         }
@@ -117,8 +127,8 @@ export namespace Frontlines {
     }
 
     /**
-     *
-     * @returns mod.Team the team that currently holds more territory; ties return the neutral team (team 0).
+     * Determines the winner team.
+     * @returns the team that currently holds more territory; ties return the neutral team (team 0).
      */
     function getTimeLimitWinner(): mod.Team {
         const team1 = mod.GetTeam(1);
@@ -165,11 +175,10 @@ export namespace Frontlines {
     function updateSectorsState(): void {
         for (let i = 0; i < sectors.length; i++) {
             const sector = sectors[i];
-            const team = i < currentSectorIndex ? mod.GetTeam(1) : mod.GetTeam(2);
-            if (i !== currentSectorIndex) {
-                sector.setOwner(team);
+            if (i === currentSectorIndex) {
+                sector.activate()
             } else {
-                sector.activate();
+                sector.setOwner(i < currentSectorIndex ? mod.GetTeam(1) : mod.GetTeam(2));
             }
         }
 
@@ -273,8 +282,7 @@ export namespace Frontlines {
         if (newSector instanceof FrontlinesCaptureSector) {
             newSector.lockCapture(frontlinesSettings.nextSectorCaptureLockTime);
             ui?.updateSectorProgress(newSector);
-        }
-        if (newSector instanceof FrontlinesMcomSector) {
+        } else if (newSector instanceof FrontlinesMcomSector) {
             // shown 5 seconds after the sector captured notification
             mod.Wait(5).then(() => {
                 if (getCurrentSector().id === newSector.id) {
@@ -507,7 +515,7 @@ export namespace Frontlines {
             throw new FrontlinesError(`missing capture point ${baseId}`);
         }
 
-        return new FrontlinesCaptureSector(objects.sector, sectorId, objects.areaTrigger, objects.hq, capturePoints);
+        return new FrontlinesCaptureSector(objects.sector, sectorId, objects.areaTrigger, objects.hq, Array.from(capturePoints.values()));
     }
 
     /**
@@ -572,7 +580,6 @@ export namespace Frontlines {
         for (const sector of sectors) {
             sector.enableSectorAndArea(true);
         }
-        return undefined;
     }
 
     // Disables every HQ on the map (including ones not meant for frontlines), then enables the fixed HQs for their teams.
@@ -620,6 +627,7 @@ export namespace Frontlines {
         if (!mod.Equals(capturingTeam, neutralTeam())) {
             mod.SetCapturePointNeutralizationTime(eventCapturePoint, frontlinesSettings.captureNeutralizationTime);
 
+            // update captures stat
             const capturers = mod.GetPlayersOnPoint(eventCapturePoint);
             for (let i = 0; i < mod.CountOf(capturers); i++) {
                 const player = mod.ValueInArray(capturers, i) as mod.Player;
