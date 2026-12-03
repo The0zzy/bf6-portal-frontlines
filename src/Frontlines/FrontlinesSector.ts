@@ -41,72 +41,15 @@ export abstract class FrontlinesSector {
     }
 
     getLabel(): mod.Message {
-        switch (this.letter) {
-            case "B":
-                return mod.Message(mod.stringkeys.frontlines.b);
-            case "C":
-                return mod.Message(mod.stringkeys.frontlines.c);
-            case "D":
-                return mod.Message(mod.stringkeys.frontlines.d);
-            case "E":
-                return mod.Message(mod.stringkeys.frontlines.e);
-            case "F":
-                return mod.Message(mod.stringkeys.frontlines.f);
-            case "G":
-                return mod.Message(mod.stringkeys.frontlines.g);
-            case "H":
-                return mod.Message(mod.stringkeys.frontlines.h);
-            case "I":
-                return mod.Message(mod.stringkeys.frontlines.i);
-            default:
-                return mod.Message(mod.stringkeys.frontlines.a);
-        }
+        return mod.Message(this.letter);
     }
 
     getConquerMessage(): mod.Message {
-        switch (this.letter) {
-            case "B":
-                return mod.Message(mod.stringkeys.frontlines.conquerSectorBMSG);
-            case "C":
-                return mod.Message(mod.stringkeys.frontlines.conquerSectorCMSG);
-            case "D":
-                return mod.Message(mod.stringkeys.frontlines.conquerSectorDMSG);
-            case "E":
-                return mod.Message(mod.stringkeys.frontlines.conquerSectorEMSG);
-            case "F":
-                return mod.Message(mod.stringkeys.frontlines.conquerSectorFMSG);
-            case "G":
-                return mod.Message(mod.stringkeys.frontlines.conquerSectorGMSG);
-            case "H":
-                return mod.Message(mod.stringkeys.frontlines.conquerSectorHMSG);
-            case "I":
-                return mod.Message(mod.stringkeys.frontlines.conquerSectorIMSG);
-            default:
-                return mod.Message(mod.stringkeys.frontlines.conquerSectorAMSG);
-        }
+        return mod.Message(mod.stringkeys.frontlines.conquerSectorMSG, this.letter);
     }
 
     getLoseMessage(): mod.Message {
-        switch (this.letter) {
-            case "B":
-                return mod.Message(mod.stringkeys.frontlines.loseSectorBMSG);
-            case "C":
-                return mod.Message(mod.stringkeys.frontlines.loseSectorCMSG);
-            case "D":
-                return mod.Message(mod.stringkeys.frontlines.loseSectorDMSG);
-            case "E":
-                return mod.Message(mod.stringkeys.frontlines.loseSectorEMSG);
-            case "F":
-                return mod.Message(mod.stringkeys.frontlines.loseSectorFMSG);
-            case "G":
-                return mod.Message(mod.stringkeys.frontlines.loseSectorGMSG);
-            case "H":
-                return mod.Message(mod.stringkeys.frontlines.loseSectorHMSG);
-            case "I":
-                return mod.Message(mod.stringkeys.frontlines.loseSectorIMSG);
-            default:
-                return mod.Message(mod.stringkeys.frontlines.loseSectorAMSG);
-        }
+        return mod.Message(mod.stringkeys.frontlines.loseSectorMSG, this.letter);
     }
 
     /**
