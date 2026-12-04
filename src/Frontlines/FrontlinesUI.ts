@@ -116,6 +116,13 @@ export class FrontlinesUI {
         }
     }
 
+    setTimerOvertime(): void {
+        const label = mod.Message(mod.stringkeys.frontlines.OvertimeLabel);
+        for (const view of this.views) {
+            view.timer.label = label;
+        }
+    }
+
     /**
      * Shows the remaining units of the team attacking an MCOM sector.
      */
@@ -143,6 +150,13 @@ export class FrontlinesUI {
 
     setAttackTimeRemaining(seconds: number): void {
         const label = formatTime(seconds);
+        for (const view of this.views) {
+            view.attackTimer.label = label;
+        }
+    }
+
+    setAttackTimerOvertime(): void {
+        const label = mod.Message(mod.stringkeys.frontlines.OvertimeLabel);
         for (const view of this.views) {
             view.attackTimer.label = label;
         }

@@ -38,6 +38,7 @@
         "lastStandDefendMSG": "Defend your MCOMs!",
         "lockedCountdownMSG": "Locked {}s",
         "AttackTimeLabel": "Attack time",
+        "OvertimeLabel": "Overtime",
         "UnitsRemainingText": "{}",
         "UnitsRemainingLabel": "Remaining reinforcements",
         "youDestroyedMCOM": "Your Team destroyed an MCOM!",

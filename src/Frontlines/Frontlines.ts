@@ -39,7 +39,12 @@ export namespace Frontlines {
     const playerDataMap: Map<number, PlayerData> = new Map();
 
     let lastElapsedSeconds: number = 0;
-    let mcomAttackEndTime: number | undefined;
+    // 0 when no MCOM sector is active; only read while the current sector is a FrontlinesMcomSector.
+    let mcomAttackEndTime: number = 0;
+
+    type FailureReason = 'attackTime' | 'reinforcements' | 'matchTime';
+    // Failures requested while an MCOM is armed; resolved once no MCOM is armed.
+    const pendingFailures: Set<FailureReason> = new Set();
 
     let currentSectorIndex: number = 0;
 
@@ -156,6 +161,48 @@ export namespace Frontlines {
         return mod.GetTeam(0);
     }
 
+    function isMcomArmed(): boolean {
+        const currentSector = getCurrentSector();
+        return currentSector instanceof FrontlinesMcomSector && currentSector.hasArmedMcom();
+    }
+
+    // Failures are deferred (overtime) while an MCOM is armed; the first request after it is disarmed resolves them.
+    function requestFailure(reason: FailureReason): void {
+        pendingFailures.add(reason);
+        if (!isMcomArmed()) {
+            resolveOvertime();
+        }
+    }
+
+    function resolveOvertime(): void {
+        if (pendingFailures.size === 0) return;
+
+        const matchTimeUp = pendingFailures.has('matchTime');
+        pendingFailures.clear();
+
+        if (matchTimeUp) {
+            mod.EndGameMode(getTimeLimitWinner());
+        } else {
+            // the attackers retreat by one sector, the defenders advance
+            nextSector(getCurrentSector().ownerTeam);
+        }
+    }
+
+    function updateTimerLabels(elapsedSeconds: number, timeLimitSeconds: number): void {
+        if (pendingFailures.has('matchTime')) {
+            ui?.setTimerOvertime();
+        } else {
+            ui?.setTimer(Math.max(0, timeLimitSeconds - elapsedSeconds));
+        }
+
+        if (!(getCurrentSector() instanceof FrontlinesMcomSector)) return;
+        if (pendingFailures.has('attackTime') || pendingFailures.has('reinforcements')) {
+            ui?.setAttackTimerOvertime();
+        } else {
+            ui?.setAttackTimeRemaining(Math.max(0, mcomAttackEndTime - elapsedSeconds));
+        }
+    }
+
     // Called every tick from OngoingGlobal; does the per-second work once per elapsed second.
     function updateMatchTimer(): void {
         const elapsedSeconds = Math.floor(mod.GetMatchTimeElapsed());
@@ -164,25 +211,21 @@ export namespace Frontlines {
 
         const timeLimitSeconds = frontlinesSettings.timeLimit * 60;
         if (elapsedSeconds >= timeLimitSeconds) {
-            mod.EndGameMode(getTimeLimitWinner());
-            return;
+            requestFailure('matchTime');
         }
-        ui?.setTimer(timeLimitSeconds - elapsedSeconds);
+        if (getCurrentSector() instanceof FrontlinesMcomSector && elapsedSeconds >= mcomAttackEndTime) {
+            requestFailure('attackTime');
+        }
 
-        // Only set while an MCOM sector is active; when the deadline passes the attackers retreat by one sector.
-        if (mcomAttackEndTime !== undefined) {
-            const remainingSeconds = mcomAttackEndTime - elapsedSeconds;
-            ui?.setAttackTimeRemaining(Math.max(0, remainingSeconds));
-            if (remainingSeconds <= 0) {
-                nextSector(getCurrentSector().ownerTeam);
-            }
-        }
+        updateTimerLabels(elapsedSeconds, timeLimitSeconds);
     }
 
     //#endregion
 
     //#region Gameplay Functions
     function updateSectorsState(): void {
+        pendingFailures.clear();
+
         for (let i = 0; i < sectors.length; i++) {
             const sector = sectors[i];
             if (i === currentSectorIndex) {
@@ -206,7 +249,7 @@ export namespace Frontlines {
             ui?.setAttackTimeRemaining(attackSeconds);
         }
         else {
-            mcomAttackEndTime = undefined;
+            mcomAttackEndTime = 0;
             ui?.hideUnitsRemaining();
         }
         ui?.updateSectors(current);
@@ -616,6 +659,23 @@ export namespace Frontlines {
     //#endregion
 
     //#region Event Handlers
+    function handleMCOMArmed(eventMCOM: mod.MCOM): void {
+        const currentSector = getCurrentSector();
+        if (currentSector instanceof FrontlinesMcomSector) {
+            currentSector.armMcom(mod.GetObjId(eventMCOM));
+        }
+    }
+
+    function handleMCOMDefused(eventMCOM: mod.MCOM): void {
+        const currentSector = getCurrentSector();
+        if (currentSector instanceof FrontlinesMcomSector) {
+            currentSector.disarmMcom(mod.GetObjId(eventMCOM));
+            if (!isMcomArmed()) {
+                resolveOvertime();
+            }
+        }
+    }
+
     function handleMCOMDestroyed(eventMCOM: mod.MCOM): void {
         const eventId = mod.GetObjId(eventMCOM);
         const currentSector = getCurrentSector();
@@ -624,8 +684,10 @@ export namespace Frontlines {
             ui?.updateSectorProgress(currentSector);
             if (mod.Equals(currentSector.isCapturedByTeam(), getEnemyTeam(currentSector.ownerTeam))) {
                 console.log('MCOM sector has been captured by the enemy!');
-                mcomAttackEndTime = undefined;
+                pendingFailures.clear();
                 mod.EndGameMode(getEnemyTeam(currentSector.ownerTeam));
+            } else if (!isMcomArmed()) {
+                resolveOvertime();
             }
         } else {
             console.log(`ERROR: handleMCOMDestroyed() - Current sector is not a FrontlinesMcomSector!`);
@@ -707,18 +769,22 @@ export namespace Frontlines {
 
         if (mod.Equals(mod.GetTeam(eventPlayer), mod.GetTeam(1))) {
             if (currentSectorIndex == sectors.length - 1) {
-                unitsRemainingTeam1--;
-                ui?.setUnitsRemaining(unitsRemainingTeam1, frontlinesSettings.maxUnitsRemaining);
+                if (unitsRemainingTeam1 > 0) {
+                    unitsRemainingTeam1--;
+                    ui?.setUnitsRemaining(unitsRemainingTeam1, frontlinesSettings.maxUnitsRemaining);
+                }
                 if (unitsRemainingTeam1 <= 0) {
-                    nextSector(mod.GetTeam(2));
+                    requestFailure('reinforcements');
                 }
             }
         } else {
             if (currentSectorIndex == 0) {
-                unitsRemainingTeam2--;
-                ui?.setUnitsRemaining(unitsRemainingTeam2, frontlinesSettings.maxUnitsRemaining);
+                if (unitsRemainingTeam2 > 0) {
+                    unitsRemainingTeam2--;
+                    ui?.setUnitsRemaining(unitsRemainingTeam2, frontlinesSettings.maxUnitsRemaining);
+                }
                 if (unitsRemainingTeam2 <= 0) {
-                    nextSector(mod.GetTeam(1));
+                    requestFailure('reinforcements');
                 }
             }
         }
@@ -755,6 +821,8 @@ export namespace Frontlines {
     }
 
     function registerEvents(): void {
+        Events.OnMCOMArmed.subscribe(handleMCOMArmed);
+        Events.OnMCOMDefused.subscribe(handleMCOMDefused);
         Events.OnMCOMDestroyed.subscribe(handleMCOMDestroyed);
         Events.OnCapturePointCaptured.subscribe(handleCapturePointCaptured);
         Events.OngoingGlobal.subscribe(handleOngoingGlobal);
