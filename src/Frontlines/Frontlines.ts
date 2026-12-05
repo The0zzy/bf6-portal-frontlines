@@ -723,10 +723,9 @@ export namespace Frontlines {
     /**
      * Checks for team switch conditions and switches the player's team if conditions are met.
      * @method checkTeamSwitchConditions
-     * @param {mod.Player} eventPlayer - The player to check for team switch conditions
+     * @param eventPlayer The player to check for team switch conditions
     */
-    async function checkTeamSwitchConditions(eventPlayer: mod.Player): Promise<void> {
-        if (!frontlinesSettings.enableTeamSwitch) return;
+    function checkTeamSwitchConditions(eventPlayer: mod.Player): void {
         if (mod.GetSoldierState(eventPlayer, mod.SoldierStateBool.IsAISoldier)) return;
         if (!mod.GetSoldierState(eventPlayer, mod.SoldierStateBool.IsAlive)) return;
         if (mod.GetSoldierState(eventPlayer, mod.SoldierStateBool.IsZooming)
@@ -743,7 +742,9 @@ export namespace Frontlines {
         Events.OnMCOMDestroyed.subscribe(handleMCOMDestroyed);
         Events.OnCapturePointCaptured.subscribe(handleCapturePointCaptured);
         Events.OngoingGlobal.subscribe(handleOngoingGlobal);
-        Events.OngoingPlayer.subscribe(checkTeamSwitchConditions);
+        if (frontlinesSettings.enableTeamSwitch) {
+            Events.OngoingPlayer.subscribe(checkTeamSwitchConditions);
+        }
         Events.OnPlayerEarnedKill.subscribe(handlePlayerEarnedKill);
         Events.OnPlayerEarnedKillAssist.subscribe(handlePlayerEarnedKillAssist);
         Events.OnPlayerJoinGame.subscribe(handlePlayerJoinGame);
