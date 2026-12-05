@@ -22,7 +22,7 @@ leaving the currently-contested flag open for easy capture.
 ### Base Defense
 
 If a team's rear sector is captured, players proceed to play a Rush subsection where MCOMs must be attacked or defended
-at the team's base. The attacking team has a limited number of reinforcements and an attack phase (`mCOMAttackTime`,
+at the team's base. The attacking team has a limited number of reinforcements and an attack phase (`mcomAttackTime`,
 10 minutes by default) to destroy the enemy MCOMs. Should the attacking team run out of reinforcements or time, the
 defenders push back into the flag zone and Conquest-style play continues until either base sector is taken to resume
 the Rush-style play.
@@ -36,4 +36,4 @@ currently holding the most territory wins.
 
 In case the central sector is being contested when the time limit is reached, an indefinite overtime period begins until all capture progress on any capture point within the sector is 100%.
 
-While an MCOM is armed, the attack phase does not end when its timer or the attacking team's reinforcements run out, nor does the match end when the time limit is reached. Overtime lasts until no MCOM is armed anymore, which happens when the armed MCOM is defused or destroyed. The attackers then retreat by one sector, or the match ends for the time limit. The engine's hard limit (twice the configured time limit) still applies.
+While an MCOM is armed, the attack phase does not end when its timer or the attacking team's reinforcements run out, nor does the match end when the time limit is reached. Overtime lasts until no MCOM is armed anymore, which happens when the armed MCOM is defused or destroyed. The attackers then retreat by one sector, or the match ends for the time limit.

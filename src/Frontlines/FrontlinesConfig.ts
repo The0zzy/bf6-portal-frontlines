@@ -10,9 +10,9 @@ export interface FrontlineSettings {
     /** The time the next sector is locked in seconds. */
     nextSectorCaptureLockTime: number,
     /** The time it takes to fuse an M-COM in seconds. */
-    mCOMFuseTime: number,
+    mcomFuseTime: number,
     /** The time the M-COM attack phase lasts in minutes. */
-    mCOMAttackTime: number,
+    mcomAttackTime: number,
     /** The number of units available for attacking the M-COMs. */
     maxUnitsRemaining: number,
     /** The time it takes until being able to redeploy in seconds. */
@@ -30,8 +30,8 @@ export const debugSettings: FrontlineSettings = {
     captureTime: 10,
     captureNeutralizationTime: 10,
     nextSectorCaptureLockTime: 15,
-    mCOMFuseTime: 10,
-    mCOMAttackTime: 10,
+    mcomFuseTime: 10,
+    mcomAttackTime: 10,
     maxUnitsRemaining: 20,
     redeployTime: 5,
     nightProbability: 0.5,
@@ -44,8 +44,8 @@ export const defaultSettings: FrontlineSettings = {
     captureTime: 40,
     captureNeutralizationTime: 30,
     nextSectorCaptureLockTime: 15,
-    mCOMFuseTime: 40,
-    mCOMAttackTime: 10,
+    mcomFuseTime: 40,
+    mcomAttackTime: 10,
     maxUnitsRemaining: 100,
     redeployTime: 15,
     nightProbability: 0,
