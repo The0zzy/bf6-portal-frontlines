@@ -195,7 +195,7 @@ export namespace Frontlines {
 
         ui?.setTimer(timeLimitSeconds - elapsedSeconds);
         if (getCurrentSector() instanceof FrontlinesMcomSector) {
-            ui?.setAttackTimeRemaining(overtime ? 0 : mcomAttackEndTime - elapsedSeconds);
+            ui?.setAttackTimeRemaining(mcomAttackEndTime - elapsedSeconds);
         }
     }
 
@@ -221,11 +221,13 @@ export namespace Frontlines {
 
             unitsRemainingTeam1 = frontlinesSettings.maxUnitsRemaining;
             unitsRemainingTeam2 = frontlinesSettings.maxUnitsRemaining;
+            const elapsedSeconds = Math.floor(mod.GetMatchTimeElapsed());
             const attackSeconds = frontlinesSettings.mcomAttackTime * 60;
-            mcomAttackEndTime = Math.floor(mod.GetMatchTimeElapsed()) + attackSeconds;
+            // capped so the attack timer never outlasts the match
+            mcomAttackEndTime = Math.min(elapsedSeconds + attackSeconds, timeLimitSeconds);
 
             ui?.showUnitsRemaining(getEnemyTeam(current.ownerTeam), frontlinesSettings.maxUnitsRemaining, frontlinesSettings.maxUnitsRemaining);
-            ui?.setAttackTimeRemaining(attackSeconds);
+            ui?.setAttackTimeRemaining(mcomAttackEndTime - elapsedSeconds);
         }
         else {
             ui?.hideUnitsRemaining();
