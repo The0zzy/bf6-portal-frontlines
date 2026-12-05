@@ -4,6 +4,7 @@ import { FrontlinesSector } from './FrontlinesSector.ts';
 
 export class FrontlinesMcomSector extends FrontlinesSector {
     readonly mcoms: FrontlinesMcom[];
+    private armedCount: number = 0;
 
     constructor(sector: mod.Sector, id: number, areaTrigger: mod.AreaTrigger, hq: mod.HQ, owner: mod.Team, mcoms: FrontlinesMcom[]) {
         super(sector, id, areaTrigger, hq);
@@ -56,9 +57,32 @@ export class FrontlinesMcomSector extends FrontlinesSector {
     destroyMcom(mcomId: number): void {
         const mcom = this.mcoms.find((m) => m.id === mcomId);
         if (mcom) {
+            if (mcom.armed) {
+                this.armedCount--;
+            }
             mcom.destroy();
         } else {
             console.log(`ERROR: destroyMcom() - MCOM with ID ${mcomId} not found in this sector!`);
         }
+    }
+
+    armMcom(mcomId: number): void {
+        const mcom = this.mcoms.find((m) => m.id === mcomId);
+        if (mcom && !mcom.armed && !mcom.destroyed) {
+            mcom.arm();
+            this.armedCount++;
+        }
+    }
+
+    disarmMcom(mcomId: number): void {
+        const mcom = this.mcoms.find((m) => m.id === mcomId);
+        if (mcom?.armed) {
+            mcom.disarm();
+            this.armedCount--;
+        }
+    }
+
+    hasArmedMcom(): boolean {
+        return this.armedCount > 0;
     }
 }
