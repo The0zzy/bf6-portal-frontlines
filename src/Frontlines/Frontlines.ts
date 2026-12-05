@@ -39,6 +39,7 @@ export namespace Frontlines {
     const playerDataMap: Map<number, PlayerData> = new Map();
 
     let lastElapsedSeconds: number = 0;
+    let timeLimitSeconds: number = 0;
     // Only meaningful while the current sector is a FrontlinesMcomSector.
     let mcomAttackEndTime: number = 0;
     // The attackers failed while an MCOM is armed; resolved once no MCOM is armed.
@@ -169,26 +170,11 @@ export namespace Frontlines {
         if (!overtime || isMcomArmed()) return;
         overtime = false;
 
-        if (Math.floor(mod.GetMatchTimeElapsed()) >= frontlinesSettings.timeLimit * 60) {
+        if (lastElapsedSeconds >= timeLimitSeconds) {
             mod.EndGameMode(getTimeLimitWinner());
         } else {
             // the attackers retreat by one sector, the defenders advance
             nextSector(getCurrentSector().ownerTeam);
-        }
-    }
-
-    function updateTimerLabels(elapsedSeconds: number, timeLimitSeconds: number): void {
-        if (elapsedSeconds >= timeLimitSeconds) {
-            ui?.setTimerOvertime();
-        } else {
-            ui?.setTimer(timeLimitSeconds - elapsedSeconds);
-        }
-
-        if (!(getCurrentSector() instanceof FrontlinesMcomSector)) return;
-        if (overtime) {
-            ui?.setAttackTimerOvertime();
-        } else {
-            ui?.setAttackTimeRemaining(Math.max(0, mcomAttackEndTime - elapsedSeconds));
         }
     }
 
@@ -198,7 +184,6 @@ export namespace Frontlines {
         if (elapsedSeconds === lastElapsedSeconds) return;
         lastElapsedSeconds = elapsedSeconds;
 
-        const timeLimitSeconds = frontlinesSettings.timeLimit * 60;
         if (elapsedSeconds >= timeLimitSeconds) {
             overtime = true;
             resolveOvertime();
@@ -208,7 +193,10 @@ export namespace Frontlines {
             resolveOvertime();
         }
 
-        updateTimerLabels(elapsedSeconds, timeLimitSeconds);
+        ui?.setTimer(timeLimitSeconds - elapsedSeconds);
+        if (getCurrentSector() instanceof FrontlinesMcomSector) {
+            ui?.setAttackTimeRemaining(overtime ? 0 : mcomAttackEndTime - elapsedSeconds);
+        }
     }
 
     //#endregion
@@ -377,8 +365,9 @@ export namespace Frontlines {
         voTeam1 = spawnVOObject();
         voTeam2 = spawnVOObject();
 
+        timeLimitSeconds = frontlinesSettings.timeLimit * 60;
         lastElapsedSeconds = Math.floor(mod.GetMatchTimeElapsed());
-        mod.SetGameModeTimeLimit(frontlinesSettings.timeLimit * 60 * 2);
+        mod.SetGameModeTimeLimit(timeLimitSeconds * 2);
         mod.SetScoreboardType(mod.ScoreboardType.CustomTwoTeams);
         mod.SetScoreboardHeader(
             mod.Message(mod.stringkeys.frontlines.team1),
@@ -393,7 +382,7 @@ export namespace Frontlines {
         mod.SetScoreboardColumnWidths(40, 40, 40, 40);
 
         ui = new FrontlinesUI(sectors);
-        ui.setTimer(frontlinesSettings.timeLimit * 60 - lastElapsedSeconds);
+        ui.setTimer(timeLimitSeconds - lastElapsedSeconds);
 
         outOfBounds = new OutOfBounds({
             gracePeriod: frontlinesSettings.outOfBoundsGracePeriod,

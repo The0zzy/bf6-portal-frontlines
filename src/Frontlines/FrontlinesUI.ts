@@ -33,7 +33,10 @@ const UNITS_LABEL_HEIGHT = 18;
 const STATUS_WIDTH = 200;
 
 // Picks the MM:SS message variant so that single digits get a leading zero.
+// Zero or less means time has run out, so the overtime label is returned instead.
 function formatTime(seconds: number): mod.Message {
+    if (seconds <= 0) return mod.Message(mod.stringkeys.frontlines.OvertimeLabel);
+
     const minutes = Math.floor(seconds / 60);
     const remainingSeconds = seconds % 60;
 
@@ -116,13 +119,6 @@ export class FrontlinesUI {
         }
     }
 
-    setTimerOvertime(): void {
-        const label = mod.Message(mod.stringkeys.frontlines.OvertimeLabel);
-        for (const view of this.views) {
-            view.timer.label = label;
-        }
-    }
-
     /**
      * Shows the remaining units of the team attacking an MCOM sector.
      */
@@ -150,13 +146,6 @@ export class FrontlinesUI {
 
     setAttackTimeRemaining(seconds: number): void {
         const label = formatTime(seconds);
-        for (const view of this.views) {
-            view.attackTimer.label = label;
-        }
-    }
-
-    setAttackTimerOvertime(): void {
-        const label = mod.Message(mod.stringkeys.frontlines.OvertimeLabel);
         for (const view of this.views) {
             view.attackTimer.label = label;
         }
