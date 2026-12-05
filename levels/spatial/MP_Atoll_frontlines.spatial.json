@@ -1410,7 +1410,18 @@
             "name": "CapturePointA",
             "InitialOwner": "Team1",
             "ObjId": 6420,
-            "OutlineSetting": "Flat",
+            "InfantrySpawnPoints_Team1": [
+                "Sector2/CapturePointA/Team1/SpawnPoint_1_1",
+                "Sector2/CapturePointA/Team1/SpawnPoint_1_2",
+                "Sector2/CapturePointA/Team1/SpawnPoint_1_3",
+                "Sector2/CapturePointA/Team1/SpawnPoint_1_4"
+            ],
+            "InfantrySpawnPoints_Team2": [
+                "Sector2/CapturePointA/Team2/SpawnPoint_1_1",
+                "Sector2/CapturePointA/Team2/SpawnPoint_1_2",
+                "Sector2/CapturePointA/Team2/SpawnPoint_1_3",
+                "Sector2/CapturePointA/Team2/SpawnPoint_1_4"
+            ],
             "metadata/linked": [
                 "CaptureArea",
                 "InfantrySpawnPoints_Team1",
@@ -1454,7 +1465,9 @@
             },
             "id": "Sector2/CapturePointA",
             "linked": [
-                "CaptureArea"
+                "CaptureArea",
+                "InfantrySpawnPoints_Team1",
+                "InfantrySpawnPoints_Team2"
             ]
         },
         {
@@ -1835,7 +1848,18 @@
             "name": "CapturePointB",
             "InitialOwner": "Team1",
             "ObjId": 6421,
-            "OutlineSetting": "Flat",
+            "InfantrySpawnPoints_Team1": [
+                "Sector2/CapturePointB/Team1/SpawnPoint_1_1",
+                "Sector2/CapturePointB/Team1/SpawnPoint_1_2",
+                "Sector2/CapturePointB/Team1/SpawnPoint_1_3",
+                "Sector2/CapturePointB/Team1/SpawnPoint_1_4"
+            ],
+            "InfantrySpawnPoints_Team2": [
+                "Sector2/CapturePointB/Team2/SpawnPoint_1_1",
+                "Sector2/CapturePointB/Team2/SpawnPoint_1_2",
+                "Sector2/CapturePointB/Team2/SpawnPoint_1_3",
+                "Sector2/CapturePointB/Team2/SpawnPoint_1_4"
+            ],
             "metadata/linked": [
                 "CaptureArea",
                 "InfantrySpawnPoints_Team1",
@@ -1879,7 +1903,9 @@
             },
             "id": "Sector2/CapturePointB",
             "linked": [
-                "CaptureArea"
+                "CaptureArea",
+                "InfantrySpawnPoints_Team1",
+                "InfantrySpawnPoints_Team2"
             ]
         },
         {
@@ -2505,11 +2531,10 @@
         {
             "name": "CapturePointA",
             "ObjId": 6430,
-            "OutlineSetting": "Flat",
             "InfantrySpawnPoints_Team1": [
                 "Sector3/CapturePointA/Team1/SpawnPoint_1_1",
                 "Sector3/CapturePointA/Team1/SpawnPoint_1_2",
-                "Sector4/CapturePointA/Team1/SpawnPoint_1_3",
+                "Sector3/CapturePointA/Team1/SpawnPoint_1_3",
                 "Sector3/CapturePointA/Team1/SpawnPoint_1_4"
             ],
             "InfantrySpawnPoints_Team2": [
@@ -2923,7 +2948,6 @@
         {
             "name": "CapturePointB",
             "ObjId": 6431,
-            "OutlineSetting": "Flat",
             "InfantrySpawnPoints_Team1": [
                 "Sector3/CapturePointB/Team1/SpawnPoint_1_1",
                 "Sector3/CapturePointB/Team1/SpawnPoint_1_2",
@@ -2933,7 +2957,7 @@
             "InfantrySpawnPoints_Team2": [
                 "Sector3/CapturePointB/Team2/SpawnPoint_1_1",
                 "Sector3/CapturePointB/Team2/SpawnPoint_1_2",
-                "Sector2/CapturePointB/Team2/SpawnPoint_1_3",
+                "Sector3/CapturePointB/Team2/SpawnPoint_1_3",
                 "Sector3/CapturePointB/Team2/SpawnPoint_1_4"
             ],
             "metadata/linked": [
@@ -3812,7 +3836,6 @@
             "name": "CapturePointA",
             "InitialOwner": "Team2",
             "ObjId": 6440,
-            "OutlineSetting": "Flat",
             "InfantrySpawnPoints_Team1": [
                 "Sector4/CapturePointA/Team1/SpawnPoint_1_1",
                 "Sector4/CapturePointA/Team1/SpawnPoint_1_2",
@@ -4321,7 +4344,6 @@
             "name": "CapturePointB",
             "InitialOwner": "Team2",
             "ObjId": 6441,
-            "OutlineSetting": "Flat",
             "InfantrySpawnPoints_Team1": [
                 "Sector4/CapturePointB/Team1/SpawnPoint_1_1",
                 "Sector4/CapturePointB/Team1/SpawnPoint_1_2",
@@ -5553,7 +5575,7 @@
         },
         {
             "name": "Patrol Boat",
-            "VehicleType": "RCB_90_Patrol_Boat",
+            "VehicleType": "RCB_90_Patrol_Boat_Pax",
             "P_AutoSpawnEnabled": true,
             "P_DefaultRespawnTime": 60.0,
             "metadata/_calculated_global_transform": [
