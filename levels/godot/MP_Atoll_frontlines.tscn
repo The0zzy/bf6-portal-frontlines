@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" path="res://objects/gameplay/common/DeployCam.tscn" id="9_7ramf"]
 [ext_resource type="PackedScene" path="res://objects/gameplay/common/Sector.tscn" id="11_t7x1p"]
 [ext_resource type="PackedScene" path="res://objects/gameplay/common/AreaTrigger.tscn" id="13_bekln"]
-[ext_resource type="PackedScene" uid="uid://b75wlya1kk2rs" path="res://addons/bf_portal/portal_tools/types/WaterPlane/WaterPlane.tscn" id="13_sm143"]
+[ext_resource type="PackedScene" uid="uid://b75wlya1kk2rs" path="res://addons/bf_portal/portal_tools/types/WaterPlaneStatic/WaterPlaneStatic.tscn" id="13_sm143"]
 [ext_resource type="PackedScene" path="res://objects/gameplay/rush/MCOM.tscn" id="15_c1odg"]
 [ext_resource type="PackedScene" path="res://objects/gameplay/common/VehicleSpawner.tscn" id="17_omiuj"]
 [ext_resource type="PackedScene" path="res://objects/gameplay/conquest/CapturePoint.tscn" id="19_nans0"]
@@ -215,12 +215,13 @@ Area = NodePath("../Sector2Area")
 metadata/_calculated_global_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 350.75876, 0, -78.03955)
 metadata/linked = ["Area"]
 
-[node name="CapturePointA" parent="Sector2" unique_id=1450659888 node_paths=PackedStringArray("CaptureArea") instance=ExtResource("19_nans0")]
+[node name="CapturePointA" parent="Sector2" unique_id=1450659888 node_paths=PackedStringArray("CaptureArea", "InfantrySpawnPoints_Team1", "InfantrySpawnPoints_Team2") instance=ExtResource("19_nans0")]
 transform = Transform3D(0.793566, 0, 0.608484, 0, 1, 0, -0.608484, 0, 0.793566, 73.09201, 100.26813, -81.24779)
 InitialOwner = 1
 ObjId = 6420
-OutlineSetting = 1
 CaptureArea = NodePath("CaptureArea")
+InfantrySpawnPoints_Team1 = [NodePath("Team1/SpawnPoint_1_1"), NodePath("Team1/SpawnPoint_1_2"), NodePath("Team1/SpawnPoint_1_3"), NodePath("Team1/SpawnPoint_1_4")]
+InfantrySpawnPoints_Team2 = [NodePath("Team2/SpawnPoint_1_1"), NodePath("Team2/SpawnPoint_1_2"), NodePath("Team2/SpawnPoint_1_3"), NodePath("Team2/SpawnPoint_1_4")]
 metadata/_calculated_global_transform = Transform3D(0.793566, 0, 0.608484, 0, 1, 0, -0.608484, 0, 0.793566, 423.85077, 100.26813, -159.28734)
 metadata/linked = ["CaptureArea", "InfantrySpawnPoints_Team1", "InfantrySpawnPoints_Team2"]
 
@@ -268,12 +269,13 @@ metadata/_calculated_global_transform = Transform3D(-0.84789085, 0, -0.5301704, 
 transform = Transform3D(-0.5196979, 0, -0.85434955, 0, 1, 0, 0.85434955, 0, -0.5196979, -30.471222, 1.0159225, 70.291245)
 metadata/_calculated_global_transform = Transform3D(0.1074435, 0, -0.9942106, 0, 1, 0, 0.9942106, 0, 0.1074435, 442.44095, 101.28405, -84.96535)
 
-[node name="CapturePointB" parent="Sector2" unique_id=985214761 node_paths=PackedStringArray("CaptureArea") instance=ExtResource("19_nans0")]
+[node name="CapturePointB" parent="Sector2" unique_id=985214761 node_paths=PackedStringArray("CaptureArea", "InfantrySpawnPoints_Team1", "InfantrySpawnPoints_Team2") instance=ExtResource("19_nans0")]
 transform = Transform3D(0.793566, 0, 0.608484, 0, 1, 0, -0.608484, 0, 0.793566, -43.762573, 100.99873, 29.869865)
 InitialOwner = 1
 ObjId = 6421
-OutlineSetting = 1
 CaptureArea = NodePath("CaptureArea")
+InfantrySpawnPoints_Team1 = [NodePath("Team1/SpawnPoint_1_1"), NodePath("Team1/SpawnPoint_1_2"), NodePath("Team1/SpawnPoint_1_3"), NodePath("Team1/SpawnPoint_1_4")]
+InfantrySpawnPoints_Team2 = [NodePath("Team2/SpawnPoint_1_1"), NodePath("Team2/SpawnPoint_1_2"), NodePath("Team2/SpawnPoint_1_3"), NodePath("Team2/SpawnPoint_1_4")]
 metadata/_calculated_global_transform = Transform3D(0.793566, 0, 0.608484, 0, 1, 0, -0.608484, 0, 0.793566, 306.9962, 100.99873, -48.169685)
 metadata/linked = ["CaptureArea", "InfantrySpawnPoints_Team1", "InfantrySpawnPoints_Team2"]
 
@@ -355,9 +357,8 @@ metadata/linked = ["Area"]
 [node name="CapturePointA" parent="Sector3" unique_id=1407748884 node_paths=PackedStringArray("CaptureArea", "InfantrySpawnPoints_Team1", "InfantrySpawnPoints_Team2") instance=ExtResource("19_nans0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.238007, -67.718475, -200.77997)
 ObjId = 6430
-OutlineSetting = 1
 CaptureArea = NodePath("CaptureArea")
-InfantrySpawnPoints_Team1 = [NodePath("Team1/SpawnPoint_1_1"), NodePath("Team1/SpawnPoint_1_2"), NodePath("../../Sector4/CapturePointA/Team1/SpawnPoint_1_3"), NodePath("Team1/SpawnPoint_1_4")]
+InfantrySpawnPoints_Team1 = [NodePath("Team1/SpawnPoint_1_1"), NodePath("Team1/SpawnPoint_1_2"), NodePath("Team1/SpawnPoint_1_3"), NodePath("Team1/SpawnPoint_1_4")]
 InfantrySpawnPoints_Team2 = [NodePath("Team2/SpawnPoint_1_1"), NodePath("Team2/SpawnPoint_1_2"), NodePath("Team2/SpawnPoint_1_3"), NodePath("Team2/SpawnPoint_1_4")]
 metadata/_calculated_global_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 495.96545, 106.031876, 212.4278)
 metadata/linked = ["CaptureArea", "InfantrySpawnPoints_Team1", "InfantrySpawnPoints_Team2"]
@@ -408,10 +409,9 @@ metadata/_calculated_global_transform = Transform3D(0.32497406, 0, 0.94572246, 0
 [node name="CapturePointB" parent="Sector3" unique_id=902084716 node_paths=PackedStringArray("CaptureArea", "InfantrySpawnPoints_Team1", "InfantrySpawnPoints_Team2") instance=ExtResource("19_nans0")]
 transform = Transform3D(0.793566, 0, 0.608484, 0, 1, 0, -0.608484, 0, 0.793566, -59.95984, -73.278114, 19.411346)
 ObjId = 6431
-OutlineSetting = 1
 CaptureArea = NodePath("CaptureArea")
 InfantrySpawnPoints_Team1 = [NodePath("Team1/SpawnPoint_1_1"), NodePath("Team1/SpawnPoint_1_2"), NodePath("Team1/SpawnPoint_1_3"), NodePath("Team1/SpawnPoint_1_4")]
-InfantrySpawnPoints_Team2 = [NodePath("Team2/SpawnPoint_1_1"), NodePath("Team2/SpawnPoint_1_2"), NodePath("../../Sector2/CapturePointB/Team2/SpawnPoint_1_3"), NodePath("Team2/SpawnPoint_1_4")]
+InfantrySpawnPoints_Team2 = [NodePath("Team2/SpawnPoint_1_1"), NodePath("Team2/SpawnPoint_1_2"), NodePath("Team2/SpawnPoint_1_3"), NodePath("Team2/SpawnPoint_1_4")]
 metadata/_calculated_global_transform = Transform3D(0.793566, 0, 0.608484, 0, 1, 0, -0.608484, 0, 0.793566, 408.7676, 100.47224, 432.6191)
 metadata/linked = ["CaptureArea", "InfantrySpawnPoints_Team1", "InfantrySpawnPoints_Team2"]
 
@@ -518,7 +518,6 @@ metadata/linked = ["Area"]
 transform = Transform3D(0.993298, 0, -0.115579, 0, 1, 0, 0.115579, 0, 0.993298, -84.88141, -23.932434, -78.49225)
 InitialOwner = 2
 ObjId = 6440
-OutlineSetting = 1
 CaptureArea = NodePath("CaptureArea")
 InfantrySpawnPoints_Team1 = [NodePath("Team1/SpawnPoint_1_1"), NodePath("Team1/SpawnPoint_1_2"), NodePath("Team1/SpawnPoint_1_3"), NodePath("Team1/SpawnPoint_1_4")]
 InfantrySpawnPoints_Team2 = [NodePath("Team2/SpawnPoint_1_1"), NodePath("Team2/SpawnPoint_1_2"), NodePath("Team2/SpawnPoint_1_3"), NodePath("Team2/SpawnPoint_1_4")]
@@ -575,7 +574,6 @@ metadata/_calculated_global_transform = Transform3D(-0.24611895, 0, 0.96924007, 
 transform = Transform3D(0.993298, 0, -0.115579, 0, 1, 0, 0.115579, 0, 0.993298, 94.0164, -22.699501, 48.200928)
 InitialOwner = 2
 ObjId = 6441
-OutlineSetting = 1
 CaptureArea = NodePath("CaptureArea")
 InfantrySpawnPoints_Team1 = [NodePath("Team1/SpawnPoint_1_1"), NodePath("Team1/SpawnPoint_1_2"), NodePath("Team1/SpawnPoint_1_3"), NodePath("Team1/SpawnPoint_1_4")]
 InfantrySpawnPoints_Team2 = [NodePath("Team2/SpawnPoint_1_1"), NodePath("Team2/SpawnPoint_1_2"), NodePath("Team2/SpawnPoint_1_3"), NodePath("Team2/SpawnPoint_1_4")]
@@ -741,7 +739,7 @@ metadata/_calculated_global_transform = Transform3D(0.754412, 0, 0.65640104, 0, 
 
 [node name="Patrol Boat" parent="TEAM_2_HQ" unique_id=1043432606 instance=ExtResource("17_omiuj")]
 transform = Transform3D(0.98719466, 0, -0.15951979, 0, 1, 0, 0.15951979, 0, 0.98719466, -39.767456, -1.2252045, -11.671467)
-VehicleType = 26
+VehicleType = 27
 P_AutoSpawnEnabled = true
 P_DefaultRespawnTime = 60.0
 metadata/_calculated_global_transform = Transform3D(0.98719466, 0, -0.15951979, 0, 1, 0, 0.15951979, 0, 0.98719466, -358.5766, 98.37686, 49.71986)
