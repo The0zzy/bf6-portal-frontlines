@@ -40,6 +40,7 @@ export namespace Frontlines {
 
     let lastElapsedSeconds: number = 0;
     let timeLimitSeconds: number = 0;
+    let attackSeconds: number = 0;
     // Only meaningful while the current sector is a FrontlinesMcomSector.
     let mcomAttackEndTime: number = 0;
     // The attackers failed while an MCOM is armed; resolved once no MCOM is armed.
@@ -221,13 +222,11 @@ export namespace Frontlines {
 
             unitsRemainingTeam1 = frontlinesSettings.maxUnitsRemaining;
             unitsRemainingTeam2 = frontlinesSettings.maxUnitsRemaining;
-            const elapsedSeconds = Math.floor(mod.GetMatchTimeElapsed());
-            const attackSeconds = frontlinesSettings.mcomAttackTime * 60;
             // capped so the attack timer never outlasts the match
-            mcomAttackEndTime = Math.min(elapsedSeconds + attackSeconds, timeLimitSeconds);
+            mcomAttackEndTime = Math.min(lastElapsedSeconds + attackSeconds, timeLimitSeconds);
 
             ui?.showUnitsRemaining(getEnemyTeam(current.ownerTeam), frontlinesSettings.maxUnitsRemaining, frontlinesSettings.maxUnitsRemaining);
-            ui?.setAttackTimeRemaining(mcomAttackEndTime - elapsedSeconds);
+            ui?.setAttackTimeRemaining(mcomAttackEndTime - lastElapsedSeconds);
         }
         else {
             ui?.hideUnitsRemaining();
@@ -368,6 +367,7 @@ export namespace Frontlines {
         voTeam2 = spawnVOObject();
 
         timeLimitSeconds = frontlinesSettings.timeLimit * 60;
+        attackSeconds = frontlinesSettings.mcomAttackTime * 60;
         lastElapsedSeconds = Math.floor(mod.GetMatchTimeElapsed());
         mod.SetGameModeTimeLimit(timeLimitSeconds * 2);
         mod.SetScoreboardType(mod.ScoreboardType.CustomTwoTeams);
