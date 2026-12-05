@@ -64,15 +64,15 @@ export const MAX_CHILDREN_PER_SECTOR = 8;
 export const FIXED_HQ_TEAM1_ID = 6100;
 export const FIXED_HQ_TEAM2_ID = 6150;
 export const LETTERS = [
-    mod.stringkeys.a,
-    mod.stringkeys.b,
-    mod.stringkeys.c,
-    mod.stringkeys.d,
-    mod.stringkeys.e,
-    mod.stringkeys.f,
-    mod.stringkeys.g,
-    mod.stringkeys.h,
-    mod.stringkeys.i,
+    mod.stringkeys.frontlines.a,
+    mod.stringkeys.frontlines.b,
+    mod.stringkeys.frontlines.c,
+    mod.stringkeys.frontlines.d,
+    mod.stringkeys.frontlines.e,
+    mod.stringkeys.frontlines.f,
+    mod.stringkeys.frontlines.g,
+    mod.stringkeys.frontlines.h,
+    mod.stringkeys.frontlines.i,
 ];
 
 // Neutral owner of capture points and sectors. Team 3 is a workaround until the in-game team 0 bug is fixed; then return mod.GetTeam(0).
