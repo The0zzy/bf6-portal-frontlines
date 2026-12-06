@@ -22,8 +22,7 @@ leaving the currently-contested flag open for easy capture.
 ### Base Defense
 
 If a team's rear sector is captured, players proceed to play a Rush subsection where MCOMs must be attacked or defended
-at the team's base. The attacking team has a limited number of reinforcements and an attack phase (`mcomAttackTime`,
-10 minutes by default) to destroy the enemy MCOMs. Should the attacking team run out of reinforcements or time, the
+at the team's base. The attacking team has a limited number of reinforcements and time to destroy the enemy MCOMs. Should the attacking team run out of reinforcements or time, the
 defenders push back into the flag zone and Conquest-style play continues until either base sector is taken to resume
 the Rush-style play.
 
