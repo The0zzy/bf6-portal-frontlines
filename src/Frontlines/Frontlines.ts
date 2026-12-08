@@ -42,9 +42,10 @@ export namespace Frontlines {
     let timeLimitSeconds: number = 0;
     let attackSeconds: number = 0;
     // Only meaningful while the current sector is a FrontlinesMcomSector.
-    let mcomAttackEndTime: number = 0;
+    let mcomAttackEndTime: number = Number.POSITIVE_INFINITY;
     // The attackers failed while an MCOM is armed; resolved once no MCOM is armed.
     let overtime: boolean = false;
+    let armedMcoms: number = 0;
 
     let currentSectorIndex: number = 0;
 
@@ -163,22 +164,26 @@ export namespace Frontlines {
 
     function isMcomArmed(): boolean {
         const currentSector = getCurrentSector();
-        return currentSector instanceof FrontlinesMcomSector && currentSector.hasArmedMcom();
+        return currentSector instanceof FrontlinesMcomSector && armedMcoms > 0;
     }
 
     /**
      * Checks if overtime is active and resolves it
-     * in case the conditions are met
+     * in the applicable way (retreat for attackers or end the game)
      */
     function resolveOvertime(): void {
-        if (!overtime || isMcomArmed()) return;
+        if (!overtime) return;
+        const currentSector = getCurrentSector();
+        if (currentSector instanceof FrontlinesMcomSector && isMcomArmed()) return;
         overtime = false;
 
         if (lastElapsedSeconds >= timeLimitSeconds) {
             mod.EndGameMode(getTimeLimitWinner());
-        } else {
+        } else if (lastElapsedSeconds < mcomAttackEndTime) {
+            //reset mcom attack timer
+            mcomAttackEndTime = Number.POSITIVE_INFINITY;
             // the attackers retreat by one sector, the defenders advance
-            nextSector(getCurrentSector().ownerTeam);
+            nextSector(currentSector.ownerTeam);
         }
     }
 
@@ -189,16 +194,7 @@ export namespace Frontlines {
         const elapsedSeconds = Math.floor(mod.GetMatchTimeElapsed());
         if (elapsedSeconds === lastElapsedSeconds) return;
         lastElapsedSeconds = elapsedSeconds;
-
-        if (elapsedSeconds >= timeLimitSeconds) {
-            overtime = true;
-            resolveOvertime();
-        }
-        if (getCurrentSector() instanceof FrontlinesMcomSector && elapsedSeconds >= mcomAttackEndTime) {
-            overtime = true;
-            resolveOvertime();
-        }
-
+        resolveOvertime();
         ui?.setTimer(timeLimitSeconds - elapsedSeconds);
         if (getCurrentSector() instanceof FrontlinesMcomSector) {
             ui?.setAttackTimeRemaining(mcomAttackEndTime - elapsedSeconds);
@@ -209,8 +205,6 @@ export namespace Frontlines {
 
     //#region Gameplay Functions
     function updateSectorsState(): void {
-        overtime = false;
-
         for (let i = 0; i < sectors.length; i++) {
             const sector = sectors[i];
             if (i === currentSectorIndex) {
@@ -648,27 +642,28 @@ export namespace Frontlines {
     function handleMCOMArmed(eventMCOM: mod.MCOM): void {
         const currentSector = getCurrentSector();
         if (currentSector instanceof FrontlinesMcomSector) {
-            currentSector.armMcom(mod.GetObjId(eventMCOM));
+            armedMcoms++;
+            overtime = true;
         }
     }
 
     function handleMCOMDefused(eventMCOM: mod.MCOM): void {
         const currentSector = getCurrentSector();
         if (currentSector instanceof FrontlinesMcomSector) {
-            currentSector.disarmMcom(mod.GetObjId(eventMCOM));
+            armedMcoms--;
             resolveOvertime();
         }
     }
 
     function handleMCOMDestroyed(eventMCOM: mod.MCOM): void {
-        const eventId = mod.GetObjId(eventMCOM);
+        const mcomId = mod.GetObjId(eventMCOM);
         const currentSector = getCurrentSector();
         if (currentSector instanceof FrontlinesMcomSector) {
-            currentSector.destroyMcom(eventId);
+            armedMcoms--;
+            currentSector.destroyMcom(mcomId);
             ui?.updateSectorProgress(currentSector);
             if (mod.Equals(currentSector.isCapturedByTeam(), getEnemyTeam(currentSector.ownerTeam))) {
                 console.log('MCOM sector has been captured by the enemy!');
-                overtime = false;
                 mod.EndGameMode(getEnemyTeam(currentSector.ownerTeam));
             } else {
                 resolveOvertime();
@@ -758,7 +753,6 @@ export namespace Frontlines {
                     ui?.setUnitsRemaining(unitsRemainingTeam1, frontlinesSettings.maxUnitsRemaining);
                 }
                 if (unitsRemainingTeam1 <= 0) {
-                    overtime = true;
                     resolveOvertime();
                 }
             }
@@ -769,7 +763,6 @@ export namespace Frontlines {
                     ui?.setUnitsRemaining(unitsRemainingTeam2, frontlinesSettings.maxUnitsRemaining);
                 }
                 if (unitsRemainingTeam2 <= 0) {
-                    overtime = true;
                     resolveOvertime();
                 }
             }

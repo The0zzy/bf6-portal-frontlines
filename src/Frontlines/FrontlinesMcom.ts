@@ -5,7 +5,6 @@ export class FrontlinesMcom {
     readonly owner: mod.Team;
     readonly mcom: mod.MCOM;
     private _destroyed: boolean = false;
-    private _armed: boolean = false;
 
     constructor(mcom: mod.MCOM, owner: mod.Team, fuseTime: number) {
         this.id = mod.GetObjId(mcom);
@@ -19,27 +18,11 @@ export class FrontlinesMcom {
         return this._destroyed;
     }
 
-    get armed(): boolean {
-        return this._armed && !this._destroyed;
-    }
-
-    arm(): void {
-        if (!this._destroyed) {
-            this._armed = true;
-        }
-    }
-
-    disarm(): void {
-        this._armed = false;
-    }
-
     destroy(): void {
         if (this.destroyed) {
             return;
         }
         this._destroyed = true;
-        // an MCOM can explode while armed, without a defuse event
-        this._armed = false;
 
         const mcomDestroyedNotification = mod.CreateGameEventNotificationData();
         mod.SetIconForGameEventNotificationData(mcomDestroyedNotification, mod.WorldIconImages.Explosion);

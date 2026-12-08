@@ -61,16 +61,4 @@ export class FrontlinesMcomSector extends FrontlinesSector {
             console.log(`ERROR: destroyMcom() - MCOM with ID ${mcomId} not found in this sector!`);
         }
     }
-
-    armMcom(mcomId: number): void {
-        this.mcoms.find((m) => m.id === mcomId)?.arm();
-    }
-
-    disarmMcom(mcomId: number): void {
-        this.mcoms.find((m) => m.id === mcomId)?.disarm();
-    }
-
-    hasArmedMcom(): boolean {
-        return this.mcoms.some((mcom) => mcom.armed);
-    }
 }
