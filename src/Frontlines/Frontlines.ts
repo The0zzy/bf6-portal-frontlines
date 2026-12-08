@@ -166,7 +166,10 @@ export namespace Frontlines {
         return currentSector instanceof FrontlinesMcomSector && currentSector.hasArmedMcom();
     }
 
-    // Failures are deferred (overtime) while an MCOM is armed; they resolve once none is armed.
+    /**
+     * Checks if overtime is active and resolves it
+     * in case the conditions are met
+     */
     function resolveOvertime(): void {
         if (!overtime || isMcomArmed()) return;
         overtime = false;
@@ -179,7 +182,9 @@ export namespace Frontlines {
         }
     }
 
-    // Called every tick from OngoingGlobal; does the per-second work once per elapsed second.
+    /**
+     * Called every tick from OngoingGlobal; does the per-second work once per elapsed second.
+     */
     function updateMatchTimer(): void {
         const elapsedSeconds = Math.floor(mod.GetMatchTimeElapsed());
         if (elapsedSeconds === lastElapsedSeconds) return;
