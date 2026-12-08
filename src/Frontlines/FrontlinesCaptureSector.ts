@@ -23,6 +23,7 @@ export class FrontlinesCaptureSector extends FrontlinesSector {
         for (const point of this.capturePoints) {
             mod.EnableGameModeObjective(point, true);
             mod.SetCapturePointOwner(point, neutralTeam());
+            mod.SetMaxCaptureMultiplier(point, 1);
         }
         mod.SetAllObjectivesUIEnabled(true);
         this.enableCapture(true);
