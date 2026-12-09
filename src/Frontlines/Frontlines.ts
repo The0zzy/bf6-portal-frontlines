@@ -618,11 +618,6 @@ export namespace Frontlines {
     }
 
     function handleCapturePointCaptured(eventCapturePoint: mod.CapturePoint): void {
-        const currentSector = getCurrentSector();
-        if (!(currentSector instanceof FrontlinesCaptureSector)) {
-            console.log(`ERROR: handleCapturePointCaptured() - Current sector is not a FrontlinesCaptureSector!`);
-            return;
-        }
         const capturingTeam = mod.GetCurrentOwnerTeam(eventCapturePoint);
         if (!mod.Equals(capturingTeam, neutralTeam())) {
             mod.SetCapturePointNeutralizationTime(eventCapturePoint, frontlinesSettings.captureNeutralizationTime);
@@ -638,11 +633,8 @@ export namespace Frontlines {
                 updateScoreboard(player, playerData);
             }
 
-            // the last point of a sector takeover is silent; the sector taken VO plays in nextSector()
-            if (!mod.Equals(neutralTeam(), currentSector.isCapturedByTeam())) {
-                currentSector.setOwner(capturingTeam);
-                nextSector(capturingTeam);
-            } else {
+            if (mod.Equals(getCurrentSector().isCapturedByTeam(), neutralTeam())) {
+                // play voice-over
                 const voiceFlag = getCapturePointVoiceFlag(eventCapturePoint);
                 playVO(capturingTeam, mod.VoiceOverEvents2D.ObjectiveCaptured, voiceFlag);
                 playVO(getEnemyTeam(capturingTeam), mod.VoiceOverEvents2D.ObjectiveCapturedEnemy, voiceFlag);
@@ -655,9 +647,18 @@ export namespace Frontlines {
         updateMatchTimer();
 
         const currentSector = getCurrentSector();
-        if (!(currentSector instanceof FrontlinesCaptureSector)) return;
+        if (currentSector instanceof FrontlinesCaptureSector) {
+            if (currentSector.getCaptureLockRemaining() === 0) {
+                const capturer = currentSector.isCapturedByTeam();
+                if (!mod.Equals(capturer, neutralTeam())) {
+                    currentSector.setOwner(capturer);
+                    nextSector(capturer);
+                    return;
+                }
+            }
 
-        ui?.updateSectorProgress(currentSector);
+            ui?.updateSectorProgress(currentSector);
+        }
     }
 
     function handlePlayerEarnedKill(eventPlayer: mod.Player, eventOtherPlayer: mod.Player, eventDeathType: mod.DeathType, eventWeaponUnlock: mod.WeaponUnlock): void {
