@@ -41,9 +41,10 @@ export namespace Frontlines {
     let lastElapsedSeconds: number = 0;
     const timeLimitSeconds: number = frontlinesSettings.timeLimit * 60;
     const attackSeconds: number = frontlinesSettings.mcomAttackTime * 60;
-    // Only meaningful while the current sector is a FrontlinesMcomSector.
+    
+    // dynamically calculated end time for the current mcom attack phase
     let mcomAttackEndTime: number = 0;
-    // The attackers failed while an MCOM is armed; resolved once no MCOM is armed.
+    // flag to indicate overtime while an mcom is armed in mcom attack phase
     let overtime: boolean = false;
 
     let currentSectorIndex: number = 0;
