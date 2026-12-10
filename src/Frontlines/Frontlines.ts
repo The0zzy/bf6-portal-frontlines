@@ -39,8 +39,8 @@ export namespace Frontlines {
     const playerDataMap: Map<number, PlayerData> = new Map();
 
     let lastElapsedSeconds: number = 0;
-    let timeLimitSeconds: number = 0;
-    let attackSeconds: number = 0;
+    const timeLimitSeconds: number = frontlinesSettings.timeLimit * 60;
+    const attackSeconds: number = frontlinesSettings.mcomAttackTime * 60;
     // Only meaningful while the current sector is a FrontlinesMcomSector.
     let mcomAttackEndTime: number = 0;
     // The attackers failed while an MCOM is armed; resolved once no MCOM is armed.
@@ -371,8 +371,6 @@ export namespace Frontlines {
         voTeam1 = spawnVOObject();
         voTeam2 = spawnVOObject();
 
-        timeLimitSeconds = frontlinesSettings.timeLimit * 60;
-        attackSeconds = frontlinesSettings.mcomAttackTime * 60;
         lastElapsedSeconds = Math.floor(mod.GetMatchTimeElapsed());
         mod.SetGameModeTimeLimit(timeLimitSeconds * 2);
         mod.SetScoreboardType(mod.ScoreboardType.CustomTwoTeams);
