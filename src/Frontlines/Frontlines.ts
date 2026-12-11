@@ -41,7 +41,7 @@ export namespace Frontlines {
     let lastElapsedSeconds: number = 0;
     const timeLimitSeconds: number = frontlinesSettings.timeLimit * 60;
     const attackSeconds: number = frontlinesSettings.mcomAttackTime * 60;
-    
+
     // dynamically calculated end time for the current mcom attack phase
     let mcomAttackEndTime: number = 0;
     // flag to indicate overtime while an mcom is armed in mcom attack phase
@@ -49,8 +49,8 @@ export namespace Frontlines {
 
     let currentSectorIndex: number = 0;
 
-    let unitsRemainingTeam1: number = 200;
-    let unitsRemainingTeam2: number = 200;
+    /** The number of remaining units for the attackers in an M-COM sector. */
+    let unitsRemaining: number = 0;
 
     const isNight: boolean = Math.random() < frontlinesSettings.nightProbability;
 
@@ -226,8 +226,7 @@ export namespace Frontlines {
         if (current instanceof FrontlinesMcomSector) {
             mod.PlayMusic(mod.MusicEvents.Core_LastPhaseBegin);
 
-            unitsRemainingTeam1 = frontlinesSettings.maxUnitsRemaining;
-            unitsRemainingTeam2 = frontlinesSettings.maxUnitsRemaining;
+            unitsRemaining = frontlinesSettings.maxUnitsRemaining;
             // capped so the attack timer never outlasts the match
             mcomAttackEndTime = Math.min(lastElapsedSeconds + attackSeconds, timeLimitSeconds);
 
@@ -751,24 +750,14 @@ export namespace Frontlines {
             mod.AddEquipment(eventPlayer, mod.Gadgets.Mask_NVG);
         }
 
-        if (mod.Equals(mod.GetTeam(eventPlayer), mod.GetTeam(1))) {
-            if (currentSectorIndex == sectors.length - 1) {
-                if (unitsRemainingTeam1 > 0) {
-                    unitsRemainingTeam1--;
-                    ui?.setUnitsRemaining(unitsRemainingTeam1, frontlinesSettings.maxUnitsRemaining);
-                }
-                if (unitsRemainingTeam1 <= 0) {
-                    overtime = true;
-                    resolveOvertime();
-                }
-            }
-        } else {
-            if (currentSectorIndex == 0) {
-                if (unitsRemainingTeam2 > 0) {
-                    unitsRemainingTeam2--;
-                    ui?.setUnitsRemaining(unitsRemainingTeam2, frontlinesSettings.maxUnitsRemaining);
-                }
-                if (unitsRemainingTeam2 <= 0) {
+        const currentSector = getCurrentSector();
+        if (currentSector instanceof FrontlinesMcomSector) {
+            const attackerTeam = getEnemyTeam(currentSector.ownerTeam);
+            if (mod.Equals(mod.GetTeam(eventPlayer), attackerTeam)) {
+                if (unitsRemaining > 0) {
+                    unitsRemaining--;
+                    ui?.setUnitsRemaining(unitsRemaining, frontlinesSettings.maxUnitsRemaining);
+                } else {
                     overtime = true;
                     resolveOvertime();
                 }
