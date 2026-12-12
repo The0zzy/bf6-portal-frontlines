@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" path="res://objects/Gameplay/Common/CombatArea.tscn" id="4_sbvif"]
 [ext_resource type="PackedScene" path="res://objects/gameplay/common/DeployCam.tscn" id="5_tl7h7"]
 [ext_resource type="PackedScene" path="res://static/MP_Subsurface_Assets.tscn" id="6_37tb3"]
-[ext_resource type="Texture2D" uid="uid://c80jmjn2mh3uv" path="res://addons/bf_portal/terrain_decal/textures/MP_Subsurface.jpg" id="6_77nvi"]
 [ext_resource type="PackedScene" path="res://static/MP_Subsurface_Terrain.tscn" id="7_tj64i"]
 [ext_resource type="PackedScene" path="res://objects/gameplay/common/HQ_PlayerSpawner.tscn" id="7_xe0v5"]
 [ext_resource type="PackedScene" path="res://objects/gameplay/common/AreaTrigger.tscn" id="8_oxyyv"]
@@ -21,7 +20,7 @@ CombatVolume = NodePath("CombatVolume")
 
 [node name="CombatVolume" parent="CombatArea" unique_id=1558332307 instance=ExtResource("2_acjwn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 129.825, 48.4888, -105.306)
-points = PackedVector2Array(209.919, -283.617, 183.635, -310.867, 114.417, -246.73, 64.3064, -245.564, -6.88017, -243.908, -6.6869, -253.668, -58.0952, -253.281, -58.3851, -187.765, -76.4422, -187.191, -75.8921, -173.65, -178.612, -171.621, -178.805, -155.966, -225.229, -156.173, -236.439, -145.447, -250.934, -159.169, -295.677, -117.153, -283.697, -103.779, -288.241, -100.113, -279.287, -89.0272, -306.309, -66.6962, -300.535, -62.6575, -310.545, -52.8139, -321.449, -47.7539, -321.058, -21.7091, -308.348, -24.2024, -299.19, -28.7408, -282.09, -44.5442, -267.097, -29.9564, -274.624, -21.4573, -256.876, -6.54539, -198.714, -62.8936, -191.485, -67.4892, -58.1779, -67.6704, -26.4118, -71.0167, -10.4306, -85.0802, 1.39843, -131.185, 19.0501, -131.147, 19.4286, -141.046, 122.545, -139.861, 122.771, -153.386, 146.102, -153.499, 155.006, -162.741, 167.63, -152.823, 214.953, -200.341, 207.877, -207.107, 238.356, -237.96, 228.074, -247.01, 254.945, -277.825, 226.953, -302.392)
+points = PackedVector2Array(141.44028, -271.7697, 141.44028, -271.7697, 114.417, -246.73, 64.3064, -245.564, -6.88017, -243.908, -6.6869, -253.668, -58.0952, -253.281, -58.3851, -187.765, -76.4422, -187.191, -75.8921, -173.65, -178.612, -171.621, -178.805, -155.966, -225.229, -156.173, -236.439, -145.447, -250.934, -159.169, -286.1142, -126.13334, -210.42807, -51.545074, -198.714, -62.8936, -191.485, -67.4892, -58.1779, -67.6704, -26.4118, -71.0167, -10.4306, -85.0802, 1.39843, -131.185, 19.0501, -131.147, 19.4286, -141.046, 122.545, -139.861, 122.771, -153.386, 146.102, -153.499, 155.006, -162.741, 167.63, -152.823, 214.953, -200.341, 207.877, -207.107)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=3252700]
 transform = Transform3D(1, 0, 0, 0, 0.101056, 0.994881, 0, -0.994881, 0.101056, 22.219, 921.564, 86.9254)
@@ -36,12 +35,6 @@ metadata/_edit_lock_ = true
 [node name="MP_Subsurface_Terrain" parent="Static" unique_id=1178968151 instance=ExtResource("7_tj64i")]
 metadata/_edit_lock_ = true
 
-[node name="MP_Subsurface_Decal" type="Decal" parent="Static" unique_id=1484354907]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 200, -100)
-size = Vector3(1400, 500, 1400)
-texture_albedo = ExtResource("6_77nvi")
-upper_fade = 0.0
-
 [node name="t1_hq" parent="." unique_id=830330897 node_paths=PackedStringArray("HQArea", "HQProtectionAreaVolume", "InfantrySpawns") instance=ExtResource("7_xe0v5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -236.57771, 63.69317, 89.604225)
 AltTeam = 0
@@ -52,7 +45,7 @@ InfantrySpawns = [NodePath("t1_hq_spawnpoint1"), NodePath("t1_hq_spawnpoint2"), 
 
 [node name="t1_hq_area" parent="t1_hq" unique_id=160403210 instance=ExtResource("2_acjwn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10, 0)
-points = PackedVector2Array(-40.655807, 10.914871, -29.751816, 5.854866, -19.741806, -3.9887314, -25.516068, -8.027046, 1.5061951, -30.358086, -7.4477844, -41.44423, -2.903778, -45.11023, -14.883789, -58.48423, -5.3210144, -67.46475, 70.36514, 7.1236954, 23.917206, 52.123375, 6.1689606, 37.211838, 13.696243, 28.712517, -1.2967834, 14.124565, -18.396591, 29.928215, -27.555008, 34.466324, -40.264816, 36.95967)
+points = PackedVector2Array(-40.655807, 10.914871, -29.751816, 5.854866, -19.741806, -3.9887314, -28.609695, -12.241699, -4.3504944, -35.52825, -7.4477844, -41.44423, -2.903778, -45.11023, -14.883789, -58.48423, -5.3210144, -67.46475, 70.36514, 7.1236954, 23.435669, 54.538307, 5.713272, 37.425163, 13.696243, 28.712517, -1.2967834, 14.124565, -18.396591, 29.928215, -27.555008, 34.466324, -40.597397, 36.856445)
 height = 30.0
 
 [node name="t1_hq_trigger" parent="t1_hq" unique_id=104771990 node_paths=PackedStringArray("Area") instance=ExtResource("8_oxyyv")]
@@ -61,16 +54,16 @@ ObjId = 6101
 Area = NodePath("../t1_hq_area")
 
 [node name="t1_hq_spawnpoint1" parent="t1_hq" unique_id=1994727202 instance=ExtResource("3_fu3sx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+transform = Transform3D(-0.64278764, 0, 0.76604444, 0, 1, 0, -0.76604444, 0, -0.64278764, -9.73233, 0.31861877, 4.0001373)
 
 [node name="t1_hq_spawnpoint2" parent="t1_hq" unique_id=314225718 instance=ExtResource("3_fu3sx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+transform = Transform3D(-0.64278764, 0, 0.76604444, 0, 1, 0, -0.76604444, 0, -0.64278764, 0.76504517, 0.21272278, 3.927147)
 
 [node name="t1_hq_spawnpoint3" parent="t1_hq" unique_id=1002698055 instance=ExtResource("3_fu3sx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 18.930298, 0.32151031, 15.647675)
 
 [node name="t1_hq_spawnpoint4" parent="t1_hq" unique_id=1523423535 instance=ExtResource("3_fu3sx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+transform = Transform3D(-0.76604444, 0, 0.64278764, 0, 1, 0, -0.64278764, 0, -0.76604444, 11.177704, 0.30078888, 4.4690704)
 
 [node name="S1" parent="." unique_id=868077829 node_paths=PackedStringArray("SectorArea", "MCOMs") instance=ExtResource("10_uyc06")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -162.89941, 64.59075, 26.794876)
@@ -102,13 +95,19 @@ AltTeam = 0
 ObjId = 6221
 HQArea = NodePath("../S1_area")
 HQProtectionAreaVolume = NodePath("../S1_area")
-InfantrySpawns = [NodePath("S1_hq_spawnpoint1"), NodePath("S1_hq_spawnpoint2")]
+InfantrySpawns = [NodePath("S1_hq_spawnpoint1"), NodePath("S1_hq_spawnpoint2"), NodePath("S1_hq_spawnpoint3"), NodePath("S1_hq_spawnpoint4")]
 
 [node name="S1_hq_spawnpoint1" parent="S1/S1_hq" unique_id=1538527858 instance=ExtResource("3_fu3sx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.617785, 0, -9.667255)
 
 [node name="S1_hq_spawnpoint2" parent="S1/S1_hq" unique_id=2017413805 instance=ExtResource("3_fu3sx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.3840346, 0.62828064, 4.896742)
+
+[node name="S1_hq_spawnpoint3" parent="S1/S1_hq" unique_id=999955887 instance=ExtResource("3_fu3sx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.98963, 0.6034241, 2.2372413)
+
+[node name="S1_hq_spawnpoint4" parent="S1/S1_hq" unique_id=1778329833 instance=ExtResource("3_fu3sx")]
+transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, -51.155384, 0, -11.13137)
 
 [node name="S2" parent="." unique_id=1108472051 node_paths=PackedStringArray("SectorArea", "CapturePoints") instance=ExtResource("10_uyc06")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -76.20977, 65.964096, 15.964001)
@@ -140,16 +139,16 @@ points = PackedVector2Array(-14, -11.5, 12, -11.5, 11.5, 14, -14, 14)
 height = 20.0
 
 [node name="S2_cp1_t1_spawnpoint1" parent="S2/S2_cp1" unique_id=102903481 instance=ExtResource("3_fu3sx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.015549, -2.8543854, -9.694821)
 
 [node name="S2_cp1_t1_spawnpoint2" parent="S2/S2_cp1" unique_id=543800731 instance=ExtResource("3_fu3sx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 4)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -26.295723, -2.8687286, 11.705641)
 
 [node name="S2_cp1_t2_spawnpoint1" parent="S2/S2_cp1" unique_id=151404127 instance=ExtResource("3_fu3sx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -4)
+transform = Transform3D(-0.9396926, 0, -0.3420202, 0, 1, 0, 0.3420202, 0, -0.9396926, 26.943535, -2.8570175, -1.7651114)
 
 [node name="S2_cp1_t2_spawnpoint2" parent="S2/S2_cp1" unique_id=642520468 instance=ExtResource("3_fu3sx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 4)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 32.931602, -2.8710403, 13.745781)
 
 [node name="S2_hq" parent="S2" unique_id=384753165 node_paths=PackedStringArray("HQArea", "HQProtectionAreaVolume", "InfantrySpawns") instance=ExtResource("7_xe0v5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, 0)
@@ -157,13 +156,19 @@ AltTeam = 0
 ObjId = 6222
 HQArea = NodePath("../S2_area")
 HQProtectionAreaVolume = NodePath("../S2_area")
-InfantrySpawns = [NodePath("S2_hq_spawnpoint1"), NodePath("S2_hq_spawnpoint2"), NodePath("../S2_cp1/S2_cp1_t1_spawnpoint1"), NodePath("../S2_cp1/S2_cp1_t1_spawnpoint2"), NodePath("../S2_cp1/S2_cp1_t2_spawnpoint1"), NodePath("../S2_cp1/S2_cp1_t2_spawnpoint2"), null, null, null, null]
+InfantrySpawns = [NodePath("S2_hq_spawnpoint1"), NodePath("S2_hq_spawnpoint2"), NodePath("S2_hq_spawnpoint3"), NodePath("S2_hq_spawnpoint4"), NodePath("../S2_cp1/S2_cp1_t1_spawnpoint1"), NodePath("../S2_cp1/S2_cp1_t1_spawnpoint2"), NodePath("../S2_cp1/S2_cp1_t2_spawnpoint1"), NodePath("../S2_cp1/S2_cp1_t2_spawnpoint2")]
 
 [node name="S2_hq_spawnpoint1" parent="S2/S2_hq" unique_id=779789380 instance=ExtResource("3_fu3sx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.783352, 2.8946228, -9.807493)
 
 [node name="S2_hq_spawnpoint2" parent="S2/S2_hq" unique_id=1037213053 instance=ExtResource("3_fu3sx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 17.999786, 2.8979645, 6.358368)
+
+[node name="S2_hq_spawnpoint3" parent="S2/S2_hq" unique_id=969330455 instance=ExtResource("3_fu3sx")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 13.902374, -1.9498215, 57.24816)
+
+[node name="S2_hq_spawnpoint4" parent="S2/S2_hq" unique_id=382447142 instance=ExtResource("3_fu3sx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.922928, -1.8308716, 45.75366)
 
 [node name="S3" parent="." unique_id=1997234259 node_paths=PackedStringArray("SectorArea", "CapturePoints") instance=ExtResource("10_uyc06")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.002594, 63.82264, -13.221148)
@@ -194,16 +199,16 @@ points = PackedVector2Array(-13, -18, 13, -18, 13, 18, -13, 18)
 height = 20.0
 
 [node name="S3_cp1_t1_spawnpoint1" parent="S3/S3_cp1" unique_id=861693146 instance=ExtResource("3_fu3sx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, -2.4, -4)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.6392775, -2.5062928, 43.443943)
 
 [node name="S3_cp1_t1_spawnpoint2" parent="S3/S3_cp1" unique_id=786309584 instance=ExtResource("3_fu3sx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, -2.4, 4)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.7584229, -2.2467332, 40.179237)
 
 [node name="S3_cp1_t2_spawnpoint1" parent="S3/S3_cp1" unique_id=1016090300 instance=ExtResource("3_fu3sx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, -2.4, -4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.513157, -2.2309937, -56.275368)
 
 [node name="S3_cp1_t2_spawnpoint2" parent="S3/S3_cp1" unique_id=782033586 instance=ExtResource("3_fu3sx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, -2.4, 4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.06548, -1.5824189, -53.128185)
 
 [node name="S3_hq" parent="S3" unique_id=341758494 node_paths=PackedStringArray("HQArea", "HQProtectionAreaVolume", "InfantrySpawns") instance=ExtResource("7_xe0v5")]
 transform = Transform3D(0.7520469, 0, 0.6591096, 0, 1, 0, -0.6591096, 0, 0.7520469, 1.0648441, -0.013923645, -1.0660181)
@@ -211,13 +216,19 @@ AltTeam = 0
 ObjId = 6223
 HQArea = NodePath("../S3_area")
 HQProtectionAreaVolume = NodePath("../S3_area")
-InfantrySpawns = [NodePath("S3_hq_spawnpoint1"), NodePath("S3_hq_spawnpoint2"), NodePath("../S3_cp1/S3_cp1_t1_spawnpoint1"), NodePath("../S3_cp1/S3_cp1_t1_spawnpoint2"), NodePath("../S3_cp1/S3_cp1_t2_spawnpoint1"), NodePath("../S3_cp1/S3_cp1_t2_spawnpoint2"), null, null, null, null]
+InfantrySpawns = [NodePath("S3_hq_spawnpoint1"), NodePath("S3_hq_spawnpoint2"), NodePath("S3_hq_spawnpoint3"), NodePath("S3_hq_spawnpoint4"), NodePath("../S3_cp1/S3_cp1_t1_spawnpoint1"), NodePath("../S3_cp1/S3_cp1_t1_spawnpoint2"), NodePath("../S3_cp1/S3_cp1_t2_spawnpoint1"), NodePath("../S3_cp1/S3_cp1_t2_spawnpoint2")]
 
 [node name="S3_hq_spawnpoint1" parent="S3/S3_hq" unique_id=1538627608 instance=ExtResource("3_fu3sx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.502014, 0.19676208, 12.530372)
 
 [node name="S3_hq_spawnpoint2" parent="S3/S3_hq" unique_id=495811997 instance=ExtResource("3_fu3sx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8.63455, 0.8562622, -10.523872)
+
+[node name="S3_hq_spawnpoint3" parent="S3/S3_hq" unique_id=474765270 instance=ExtResource("3_fu3sx")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 16.34519, 0.20931244, 8.957123)
+
+[node name="S3_hq_spawnpoint4" parent="S3/S3_hq" unique_id=1301972968 instance=ExtResource("3_fu3sx")]
+transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, 14.80928, 0.852829, 28.654636)
 
 [node name="S4" parent="." unique_id=783546582 node_paths=PackedStringArray("SectorArea", "CapturePoints") instance=ExtResource("10_uyc06")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 111.54346, 65.75181, -42.023327)
@@ -249,16 +260,16 @@ points = PackedVector2Array(-12.5, -7.8, 14.5, -7.8, 14.5, 9.5, -12.5, 9.5)
 height = 20.0
 
 [node name="S4_cp1_t1_spawnpoint1" parent="S4/S4_cp1" unique_id=1926262420 instance=ExtResource("3_fu3sx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -4)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -29.253647, 0, -15.61871)
 
 [node name="S4_cp1_t1_spawnpoint2" parent="S4/S4_cp1" unique_id=1684844057 instance=ExtResource("3_fu3sx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 4)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -19.207512, 0, 18.675735)
 
 [node name="S4_cp1_t2_spawnpoint1" parent="S4/S4_cp1" unique_id=801633179 instance=ExtResource("3_fu3sx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.712563, 1.379837, -18.992638)
 
 [node name="S4_cp1_t2_spawnpoint2" parent="S4/S4_cp1" unique_id=1632565978 instance=ExtResource("3_fu3sx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 4)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 29.119308, 1.3618622, 18.026392)
 
 [node name="S4_hq" parent="S4" unique_id=1428978803 node_paths=PackedStringArray("HQArea", "HQProtectionAreaVolume", "InfantrySpawns") instance=ExtResource("7_xe0v5")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.6, 0, 14.15)
@@ -266,13 +277,19 @@ AltTeam = 0
 ObjId = 6224
 HQArea = NodePath("../S4_area")
 HQProtectionAreaVolume = NodePath("../S4_area")
-InfantrySpawns = [NodePath("S4_hq_spawnpoint1"), NodePath("S4_hq_spawnpoint2"), NodePath("../S4_cp1/S4_cp1_t1_spawnpoint1"), NodePath("../S4_cp1/S4_cp1_t1_spawnpoint2"), NodePath("../S4_cp1/S4_cp1_t2_spawnpoint1"), NodePath("../S4_cp1/S4_cp1_t2_spawnpoint2"), null, null, null, null]
+InfantrySpawns = [NodePath("S4_hq_spawnpoint1"), NodePath("S4_hq_spawnpoint2"), NodePath("S4_hq_spawnpoint3"), NodePath("S4_hq_spawnpoint4"), NodePath("../S4_cp1/S4_cp1_t1_spawnpoint1"), NodePath("../S4_cp1/S4_cp1_t1_spawnpoint2"), NodePath("../S4_cp1/S4_cp1_t2_spawnpoint1"), NodePath("../S4_cp1/S4_cp1_t2_spawnpoint2")]
 
 [node name="S4_hq_spawnpoint1" parent="S4/S4_hq" unique_id=1757223286 instance=ExtResource("3_fu3sx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.804741, 0, -8.234329)
 
 [node name="S4_hq_spawnpoint2" parent="S4/S4_hq" unique_id=546126770 instance=ExtResource("3_fu3sx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8.259043, 0, -8.191956)
+
+[node name="S4_hq_spawnpoint3" parent="S4/S4_hq" unique_id=922973203 instance=ExtResource("3_fu3sx")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 55.7208, -1.7585602, -0.5363521)
+
+[node name="S4_hq_spawnpoint4" parent="S4/S4_hq" unique_id=1133653477 instance=ExtResource("3_fu3sx")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 46.199135, -1.7381134, -39.854687)
 
 [node name="S5" parent="." unique_id=1754773400 node_paths=PackedStringArray("SectorArea", "MCOMs") instance=ExtResource("10_uyc06")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 204.28793, 65.9086, -67.1777)
@@ -304,13 +321,19 @@ AltTeam = 0
 ObjId = 6225
 HQArea = NodePath("../S5_area")
 HQProtectionAreaVolume = NodePath("../S5_area")
-InfantrySpawns = [NodePath("S5_hq_spawnpoint1"), NodePath("S5_hq_spawnpoint2")]
+InfantrySpawns = [NodePath("S5_hq_spawnpoint1"), NodePath("S5_hq_spawnpoint2"), NodePath("S5_hq_spawnpoint3"), NodePath("S5_hq_spawnpoint4")]
 
 [node name="S5_hq_spawnpoint1" parent="S5/S5_hq" unique_id=1797134684 instance=ExtResource("3_fu3sx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3005524, 0, 4.323841)
 
 [node name="S5_hq_spawnpoint2" parent="S5/S5_hq" unique_id=1783213317 instance=ExtResource("3_fu3sx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.772609, -0.6197815, -2.8211982)
+
+[node name="S5_hq_spawnpoint3" parent="S5/S5_hq" unique_id=1100877514 instance=ExtResource("3_fu3sx")]
+transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, 7.8121266, -0.6190491, 19.451212)
+
+[node name="S5_hq_spawnpoint4" parent="S5/S5_hq" unique_id=1340491935 instance=ExtResource("3_fu3sx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.02827, -2.5553894, -10.753747)
 
 [node name="t2_hq" parent="." unique_id=859897033 node_paths=PackedStringArray("HQArea", "HQProtectionAreaVolume", "InfantrySpawns") instance=ExtResource("7_xe0v5")]
 transform = Transform3D(0.7071067, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, 0.7071067, 245.87527, 64.59641, -118.36501)
@@ -331,13 +354,13 @@ ObjId = 6151
 Area = NodePath("../t2_hq_area")
 
 [node name="t2_hq_spawnpoint1" parent="t2_hq" unique_id=1556253631 instance=ExtResource("3_fu3sx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.697807, 0, 12.613716)
 
 [node name="t2_hq_spawnpoint2" parent="t2_hq" unique_id=2115316077 instance=ExtResource("3_fu3sx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.095840454, 4)
 
 [node name="t2_hq_spawnpoint3" parent="t2_hq" unique_id=1726541578 instance=ExtResource("3_fu3sx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.506737, -0.58465576, 3.4796765)
 
 [node name="t2_hq_spawnpoint4" parent="t2_hq" unique_id=1864455034 instance=ExtResource("3_fu3sx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.905132, 1.3328323, 6.3020067)
