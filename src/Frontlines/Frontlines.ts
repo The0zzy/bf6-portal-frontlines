@@ -749,6 +749,13 @@ export namespace Frontlines {
         if (isNight && mod.IsPlayerValid(eventPlayer)) {
             mod.AddEquipment(eventPlayer, mod.Gadgets.Mask_NVG);
         }
+    }
+
+    function handlePlayerUndeploy(eventPlayer: mod.Player): void {
+        mod.SetRedeployTime(eventPlayer, frontlinesSettings.redeployTime);
+        const victim = getPlayerData(eventPlayer);
+        victim.deaths++;
+        updateScoreboard(eventPlayer, victim);
 
         const currentSector = getCurrentSector();
         if (currentSector instanceof FrontlinesMcomSector) {
@@ -763,13 +770,6 @@ export namespace Frontlines {
                 }
             }
         }
-    }
-
-    function handlePlayerUndeploy(eventPlayer: mod.Player): void {
-        mod.SetRedeployTime(eventPlayer, frontlinesSettings.redeployTime);
-        const victim = getPlayerData(eventPlayer);
-        victim.deaths++;
-        updateScoreboard(eventPlayer, victim);
     }
 
     function handlePlayerLeaveGame(playerId: number): void {
