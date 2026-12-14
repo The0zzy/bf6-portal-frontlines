@@ -1,7 +1,7 @@
 export interface FrontlineSettings {
     /** Whether to enable team switching. */
     enableTeamSwitch: boolean;
-    /** The time limit in minutes. */
+    /** The time limit in seconds. */
     timeLimit: number,
     /** The time to capture an objective in seconds. */
     captureTime: number,
@@ -11,7 +11,7 @@ export interface FrontlineSettings {
     nextSectorCaptureLockTime: number,
     /** The time it takes to fuse an M-COM in seconds. */
     mcomFuseTime: number,
-    /** The time the M-COM attack phase lasts in minutes. */
+    /** The time the M-COM attack phase lasts in seconds. */
     mcomAttackTime: number,
     /** The number of units available for attacking the M-COMs. */
     maxUnitsRemaining: number,
@@ -26,12 +26,12 @@ export interface FrontlineSettings {
 }
 
 export const debugSettings: FrontlineSettings = {
-    timeLimit: 60,
+    timeLimit: 3600,
     captureTime: 10,
     captureNeutralizationTime: 10,
-    nextSectorCaptureLockTime: 15,
+    nextSectorCaptureLockTime: 30,
     mcomFuseTime: 10,
-    mcomAttackTime: 10,
+    mcomAttackTime: 300,
     maxUnitsRemaining: 20,
     redeployTime: 5,
     nightProbability: 0.5,
@@ -40,16 +40,16 @@ export const debugSettings: FrontlineSettings = {
     enableTeamSwitch: true
 };
 export const defaultSettings: FrontlineSettings = {
-    timeLimit: 60,
+    timeLimit: 3600,
     captureTime: 40,
     captureNeutralizationTime: 30,
-    nextSectorCaptureLockTime: 15,
+    nextSectorCaptureLockTime: 60,
     mcomFuseTime: 40,
-    mcomAttackTime: 10,
+    mcomAttackTime: 600,
     maxUnitsRemaining: 100,
     redeployTime: 15,
-    nightProbability: 0,
-    snowProbability: 0,
+    nightProbability: 0.2,
+    snowProbability: 0.2,
     outOfBoundsGracePeriod: 10,
     enableTeamSwitch: false
 };
