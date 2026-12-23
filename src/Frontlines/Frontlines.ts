@@ -762,7 +762,8 @@ export namespace Frontlines {
                 if (unitsRemaining > 0) {
                     unitsRemaining--;
                     ui?.setUnitsRemaining(unitsRemaining, frontlinesSettings.maxUnitsRemaining);
-                } else {
+                }
+                if (unitsRemaining <= 0) {
                     overtime = true;
                     resolveOvertime();
                 }
