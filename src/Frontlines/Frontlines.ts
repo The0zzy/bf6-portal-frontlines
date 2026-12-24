@@ -7,6 +7,7 @@ import { FrontlinesMcomSector } from './FrontlinesMcomSector.ts';
 import { FrontlinesUI } from './FrontlinesUI.ts';
 import { FrontlinesMcom } from './FrontlinesMcom.ts';
 import { OutOfBounds } from '../OutOfBounds/OutOfBounds.ts';
+import { sendNotification } from './FrontlinesUtils.ts';
 //#endregion
 
 export namespace Frontlines {
@@ -266,16 +267,15 @@ export namespace Frontlines {
     function sendLastStandNotification(sector: FrontlinesMcomSector, attacker: mod.Team): void {
         const activeMcom = sector.mcoms.find(mcom => !mcom.destroyed);
         const sendTo = (receiver: mod.Team, subMessage: mod.Message): void => {
-            const notification = mod.CreateGameEventNotificationData();
-            mod.SetIconForGameEventNotificationData(notification, mod.WorldIconImages.BombArmed);
-            mod.SetSizeForGameEventNotificationData(notification, mod.GameEventNotificationSizes.XLarge);
-            mod.SetColorForGameEventNotificationData(notification, mod.GameEventNotificationColors.Friendly);
-            mod.SetStyleForGameEventNotificationData(notification, mod.GameEventNotificationStyles.Arrows);
-            if (activeMcom) {
-                mod.SetObjectiveForGameEventNotificationData(notification, activeMcom.mcom);
-            }
-            mod.SetMessageForGameEventNotificationData(notification, mod.Message(mod.stringkeys.frontlines.lastStandMSG), subMessage);
-            mod.SendGameEventNotification(notification, receiver);
+            sendNotification(receiver, {
+                icon: mod.WorldIconImages.BombArmed,
+                size: mod.GameEventNotificationSizes.XLarge,
+                color: mod.GameEventNotificationColors.Friendly,
+                style: mod.GameEventNotificationStyles.Arrows,
+                message: mod.Message(mod.stringkeys.frontlines.lastStandMSG),
+                subMessage,
+                objective: activeMcom?.mcom,
+            });
         };
         sendTo(attacker, mod.Message(mod.stringkeys.frontlines.lastStandAttackMSG));
         sendTo(getEnemyTeam(attacker), mod.Message(mod.stringkeys.frontlines.lastStandDefendMSG));
@@ -288,21 +288,20 @@ export namespace Frontlines {
         const defendNextSectorMessage: mod.Message = mod.Message(mod.stringkeys.frontlines.defendNextSectorMSG);
         const sectorConquerMessage: mod.Message = getCurrentSector().getConquerMessage();
         const sectorLoseMessage: mod.Message = getCurrentSector().getLoseMessage();
-        const sectorConqueredNotification = mod.CreateGameEventNotificationData();
-        mod.SetIconForGameEventNotificationData(sectorConqueredNotification, mod.WorldIconImages.Flag);
-        mod.SetSizeForGameEventNotificationData(sectorConqueredNotification, mod.GameEventNotificationSizes.Large);
-        mod.SetColorForGameEventNotificationData(sectorConqueredNotification, mod.GameEventNotificationColors.Friendly)
-        mod.SetStyleForGameEventNotificationData(sectorConqueredNotification, mod.GameEventNotificationStyles.Normal);
-        mod.SetMessageForGameEventNotificationData(sectorConqueredNotification, sectorConquerMessage, conquerNextSectorMessage);
-        mod.SendGameEventNotification(sectorConqueredNotification, team);
-
-        const sectorLostNotification = mod.CreateGameEventNotificationData();
-        mod.SetIconForGameEventNotificationData(sectorLostNotification, mod.WorldIconImages.Flag);
-        mod.SetSizeForGameEventNotificationData(sectorLostNotification, mod.GameEventNotificationSizes.Large);
-        mod.SetColorForGameEventNotificationData(sectorLostNotification, mod.GameEventNotificationColors.Enemy)
-        mod.SetStyleForGameEventNotificationData(sectorLostNotification, mod.GameEventNotificationStyles.Normal);
-        mod.SetMessageForGameEventNotificationData(sectorLostNotification, sectorLoseMessage, defendNextSectorMessage);
-        mod.SendGameEventNotification(sectorLostNotification, getEnemyTeam(team));
+        sendNotification(team, {
+            icon: mod.WorldIconImages.Flag,
+            size: mod.GameEventNotificationSizes.Large,
+            color: mod.GameEventNotificationColors.Friendly,
+            message: sectorConquerMessage,
+            subMessage: conquerNextSectorMessage,
+        });
+        sendNotification(getEnemyTeam(team), {
+            icon: mod.WorldIconImages.Flag,
+            size: mod.GameEventNotificationSizes.Large,
+            color: mod.GameEventNotificationColors.Enemy,
+            message: sectorLoseMessage,
+            subMessage: defendNextSectorMessage,
+        });
 
         // PlayVO requires a flag; the sector lines do not depend on it
         playVO(team, mod.VoiceOverEvents2D.SectorTakenAttacker, mod.VoiceOverFlags.Alpha);
