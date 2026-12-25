@@ -1,4 +1,5 @@
-import { getEnemyTeam } from "./FrontlinesConfig";
+import { getEnemyTeam } from "./FrontlinesConfig.ts";
+import { sendNotification } from "./FrontlinesUtils.ts";
 
 export class FrontlinesMcom {
     readonly id: number;
@@ -41,23 +42,19 @@ export class FrontlinesMcom {
         // an MCOM can explode while armed, without a defuse event
         this._armed = false;
 
-        const mcomDestroyedNotification = mod.CreateGameEventNotificationData();
-        mod.SetIconForGameEventNotificationData(mcomDestroyedNotification, mod.WorldIconImages.Explosion);
-        mod.SetSizeForGameEventNotificationData(mcomDestroyedNotification, mod.GameEventNotificationSizes.Large);
-        mod.SetColorForGameEventNotificationData(mcomDestroyedNotification, mod.GameEventNotificationColors.Friendly);
-        mod.SetStyleForGameEventNotificationData(mcomDestroyedNotification, mod.GameEventNotificationStyles.Normal);
-        mod.SetMessageForGameEventNotificationData(mcomDestroyedNotification, mod.Message(mod.stringkeys.frontlines.youDestroyedMCOM));
-        mod.SetObjectiveForGameEventNotificationData(mcomDestroyedNotification, this.mcom);
-
-        const mcomLostNotification = mod.CreateGameEventNotificationData();
-        mod.SetIconForGameEventNotificationData(mcomLostNotification, mod.WorldIconImages.Explosion);
-        mod.SetSizeForGameEventNotificationData(mcomLostNotification, mod.GameEventNotificationSizes.Large);
-        mod.SetColorForGameEventNotificationData(mcomLostNotification, mod.GameEventNotificationColors.Enemy);
-        mod.SetStyleForGameEventNotificationData(mcomLostNotification, mod.GameEventNotificationStyles.Normal);
-        mod.SetMessageForGameEventNotificationData(mcomLostNotification, mod.Message(mod.stringkeys.frontlines.teamDestroyedMCOM));
-        mod.SetObjectiveForGameEventNotificationData(mcomLostNotification, this.mcom);
-
-        mod.SendGameEventNotification(mcomLostNotification, this.owner);
-        mod.SendGameEventNotification(mcomDestroyedNotification, getEnemyTeam(this.owner));
+        sendNotification(this.owner, {
+            icon: mod.WorldIconImages.Explosion,
+            size: mod.GameEventNotificationSizes.Large,
+            color: mod.GameEventNotificationColors.Enemy,
+            message: mod.Message(mod.stringkeys.frontlines.teamDestroyedMCOM),
+            objective: this.mcom,
+        });
+        sendNotification(getEnemyTeam(this.owner), {
+            icon: mod.WorldIconImages.Explosion,
+            size: mod.GameEventNotificationSizes.Large,
+            color: mod.GameEventNotificationColors.Friendly,
+            message: mod.Message(mod.stringkeys.frontlines.youDestroyedMCOM),
+            objective: this.mcom,
+        });
     }
 }
