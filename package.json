@@ -33,22 +33,22 @@
     "license": "MIT",
     "devDependencies": {
         "@bf6mods/portal": "^1.2.0",
-        "@clack/prompts": "^1.8.1",
+        "@clack/prompts": "^1.9.1",
         "@eslint/js": "^10.0.1",
-        "@typescript-eslint/eslint-plugin": "^8.72.1",
-        "@typescript-eslint/parser": "^8.72.1",
+        "@typescript-eslint/eslint-plugin": "^8.79.0",
+        "@typescript-eslint/parser": "^8.79.0",
         "bf6-portal-bundler": "^1.4.1",
-        "bf6-portal-mod-types": "^5.1.0",
+        "bf6-portal-mod-types": "^5.2.0",
         "bf6-portal-utils": "^10.0.0",
         "dotenv": "^17.4.2",
-        "eslint": "^10.14.0",
-        "eslint-config-prettier": "^10.1.8",
+        "eslint": "^10.17.0",
+        "eslint-config-prettier": "^10.2.0",
         "eslint-plugin-prettier": "^5.5.7",
-        "prettier": "^3.9.10",
-        "sharp": "^0.35.5",
+        "prettier": "^3.10.3",
+        "sharp": "^0.35.6",
         "ts-node": "^10.9.2",
         "typescript": "^5.9.3",
-        "typescript-eslint": "^8.72.1"
+        "typescript-eslint": "^8.79.0"
     },
     "templateVersion": "0.0.1"
 }
