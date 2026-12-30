@@ -29,7 +29,7 @@
         "battlefield-6",
         "bf6"
     ],
-    "author": "TheOzzy, Andy6170, Mancour, Markebarca",
+    "author": "Mancour, Markebarca, konsumlamm, TheOzzy, Andy6170",
     "license": "MIT",
     "devDependencies": {
         "@bf6mods/portal": "^1.2.0",
