@@ -32,6 +32,15 @@ export default [
         },
     },
     {
+        files: ['src/**/*.ts'],
+        rules: {
+            // Type-aware rules (use parserOptions.project above). Catches unawaited promises
+            // and async callbacks passed to forEach, which the untyped rules cannot see.
+            '@typescript-eslint/no-floating-promises': 'error',
+            '@typescript-eslint/no-misused-promises': 'error',
+        },
+    },
+    {
         files: ['**/*.js'],
         languageOptions: {
             ecmaVersion: 2022,

@@ -322,7 +322,7 @@ export namespace Frontlines {
             ui?.updateSectorProgress(newSector);
         } else if (newSector instanceof FrontlinesMcomSector) {
             // shown 5 seconds after the sector captured notification
-            mod.Wait(5).then(() => {
+            void mod.Wait(5).then(() => {
                 if (getCurrentSector().id === newSector.id) {
                     sendLastStandNotification(newSector, team);
                 }

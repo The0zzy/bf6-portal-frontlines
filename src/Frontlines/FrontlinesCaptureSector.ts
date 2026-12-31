@@ -35,7 +35,7 @@ export class FrontlinesCaptureSector extends FrontlinesSector {
     lockCapture(seconds: number): void {
         this.lockEndTime = mod.GetMatchTimeElapsed() + seconds;
         this.enableCapture(false);
-        mod.Wait(seconds).then(() => this.enableCapture(true));
+        void mod.Wait(seconds).then(() => this.enableCapture(true));
     }
 
     override getCaptureLockRemaining(): number {
