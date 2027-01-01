@@ -1,9 +1,16 @@
 {
-    "name": "frontlines",
+    "name": "@the0zzy/bf6-mode-frontlines",
     "experienceName": "Frontlines",
     "version": "1.0.0",
     "type": "module",
-    "description": "Frontlines",
+    "description": "Frontlines game mode for Battlefield 6 Portal, loaded by the multimode loader.",
+    "main": "index.ts",
+    "types": "index.ts",
+    "files": [
+        "index.ts",
+        "src/**/*.ts",
+        "src/**/*.json"
+    ],
     "engines": {
         "node": ">=24.0.0"
     },
@@ -11,16 +18,12 @@
         "init": "node scripts/init.js",
         "update": "node scripts/update.js",
         "refresh-ai": "node scripts/generate-ai-context.js",
-        "build": "bf6-portal-bundler --entrypoint ./src/index.ts --outDir ./dist",
         "export-thumbnail": "node scripts/export-thumbnail.js",
         "minify-spatials": "node scripts/minify-all-spatials.js",
-        "lint": "eslint .",
+        "typecheck": "tsc --noEmit",
+        "lint": "npm run typecheck && eslint .",
         "lint:fix": "eslint . --fix",
-        "prettier": "prettier --no-error-on-unmatched-pattern --write '**/*.{js,json,md,mjs,ts}'",
-        "deploy": "npm run build && node scripts/deploy.js --script dist/bundle.ts --strings dist/bundle.strings.json --versionBump patch",
-        "deploy:patch": "npm run deploy",
-        "deploy:minor": "npm run build && node scripts/deploy.js --script dist/bundle.ts --strings dist/bundle.strings.json --versionBump minor",
-        "deploy:major": "npm run build && node scripts/deploy.js --script dist/bundle.ts --strings dist/bundle.strings.json --versionBump major"
+        "prettier": "prettier --no-error-on-unmatched-pattern --write '**/*.{js,json,md,mjs,ts}'"
     },
     "keywords": [
         "template",
@@ -31,6 +34,17 @@
     ],
     "author": "TheOzzy, Andy6170, Mancour, Markebarca",
     "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/The0zzy/bf6-portal-frontlines.git"
+    },
+    "publishConfig": {
+        "registry": "https://npm.pkg.github.com"
+    },
+    "peerDependencies": {
+        "bf6-portal-mod-types": "^5.2.0",
+        "bf6-portal-utils": "^10.0.0"
+    },
     "devDependencies": {
         "@bf6mods/portal": "^1.2.0",
         "@clack/prompts": "^1.8.1",
@@ -38,7 +52,7 @@
         "@typescript-eslint/eslint-plugin": "^8.72.1",
         "@typescript-eslint/parser": "^8.72.1",
         "bf6-portal-bundler": "^1.4.1",
-        "bf6-portal-mod-types": "^5.1.0",
+        "bf6-portal-mod-types": "^5.2.0",
         "bf6-portal-utils": "^10.0.0",
         "dotenv": "^17.4.2",
         "eslint": "^10.14.0",
