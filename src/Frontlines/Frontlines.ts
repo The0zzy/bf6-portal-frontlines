@@ -673,11 +673,18 @@ export namespace Frontlines {
         }
     }
 
+    // Called once capturing makes progress (so locking doesn't interfere).
+    // Since the initial neutralization time is 0, by the time this function is first called,
+    // the capture point is already neutralized.
+    function handleCapturePointCapturing(capturePoint: mod.CapturePoint): void {
+        // set the intended neutralization time
+        // this is part of the workaround of using team 3 as the initial capture point owner
+        mod.SetCapturePointNeutralizationTime(capturePoint, frontlinesSettings.captureNeutralizationTime);
+    }
+
     function handleCapturePointCaptured(eventCapturePoint: mod.CapturePoint): void {
         const capturingTeam = mod.GetCurrentOwnerTeam(eventCapturePoint);
         if (!mod.Equals(capturingTeam, neutralTeam())) {
-            mod.SetCapturePointNeutralizationTime(eventCapturePoint, frontlinesSettings.captureNeutralizationTime);
-
             // update captures stat
             const capturers = mod.GetPlayersOnPoint(eventCapturePoint);
             for (let i = 0; i < mod.CountOf(capturers); i++) {
@@ -796,6 +803,7 @@ export namespace Frontlines {
         Events.OnMCOMArmed.subscribe(handleMCOMArmed);
         Events.OnMCOMDefused.subscribe(handleMCOMDefused);
         Events.OnMCOMDestroyed.subscribe(handleMCOMDestroyed);
+        Events.OnCapturePointCapturing.subscribe(handleCapturePointCapturing);
         Events.OnCapturePointCaptured.subscribe(handleCapturePointCaptured);
         Events.OngoingGlobal.subscribe(handleOngoingGlobal);
         if (frontlinesSettings.enableTeamSwitch) {
