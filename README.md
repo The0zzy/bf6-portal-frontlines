@@ -4,7 +4,7 @@ This is a mod for Battlefield 6 that adds a new game mode called "Frontlines".
 
 ## Package
 
-Published as `@the0zzy/bf6-mode-frontlines` on GitHub Packages. The package ships TypeScript sources only. The Portal bundle is built by the multimode repository, and every push to `main` publishes a new patch version.
+Published as `@the0zzy/bf6-mode-frontlines` on GitHub Packages. The package ships TypeScript sources only. The Portal bundle is built by the multimode repository. Publishing is manual: bump `version` in `package.json`, then run the `Publish package` workflow on `main`.
 
 ## Gameplay
 
